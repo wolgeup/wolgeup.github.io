@@ -96,6 +96,15 @@ class Component extends DCLogic {
     if (mode === 'sec_other') return [{ label: '건너뛰기', style: OFF, pick: () => toConsent('건너뛰기') }];
     return null;
   }
+  valueVals() {
+    const V = this.DATA.value || {}, E = V.ex || [];
+    return { vaRows: V.rows || [], vaHow: V.how || '', vaSrc: V.src || '', vaEx: E, vaHasEx: E.length > 0, vaExAsof: V.exAsof || '' };
+  }
+  thermoVals() {
+    const T = this.DATA.thermo || {};
+    const g = T.gauges || [], a = T.adr || [], f = T.funds || [], u = T.fut || [];
+    return { thAt: T.at || '', thGauges: g, thAdr: a, thHasAdr: a.length > 0, thFunds: f, thHasFunds: f.length > 0, thFut: u, thHasFut: u.length > 0, thSrc: T.src || '' };
+  }
   noteVals() {
     const N = this.DATA.note || {}, cards = N.cards || [], out = {};
     out.noteFlow = cards.filter((c) => c.v && c.v2); out.noteQuotes = N.quotes || []; out.noteGroups = N.groups || [];
@@ -118,7 +127,7 @@ class Component extends DCLogic {
     return { proofDays: days, proofCount: n, proofTen: ten, proofBest: n ? '+' + best.toFixed(1) + '%' : '—', proofBestUL: n && bestUL, proofBestName: bestName };
   }
   openPage(id) {
-    const ok = ['home', 'market', 'note', 'schedule', 'calc', 'proof', 'service', 'live', 'apply', 'consult'];
+    const ok = ['home', 'market', 'note', 'schedule', 'thermo', 'value', 'calc', 'proof', 'service', 'live', 'apply', 'consult'];
     if (ok.indexOf(id) < 0) id = 'home';
     const extra = (id === 'apply' || id === 'consult') ? this.flow(id) : {};
     this.setState(Object.assign({ page: id }, extra));
@@ -142,7 +151,7 @@ class Component extends DCLogic {
   }
   navVals() {
     if (!this._hooked) { try { setTimeout(() => this.hookHistory(), 0); } catch (_) {} }
-    const NAMES = { market: '가장 빠른 시황', note: '오늘 장 한눈에', schedule: '증시 일정', calc: '수익률 계산기', proof: '수익 인증', service: '무료로 드리는 것', live: '유튜브', apply: '무료방 신청', consult: '종목 상담 신청' };
+    const NAMES = { market: '가장 빠른 시황', note: '오늘 장 한눈에', schedule: '증시 일정', thermo: '시장 체온계', value: '밸류에이션', calc: '수익률 계산기', proof: '수익 인증', service: '무료로 드리는 것', live: '유튜브', apply: '무료방 신청', consult: '종목 상담 신청' };
     const page = this.state.page;
     const go = (id) => (e) => {
       if (e && e.preventDefault) e.preventDefault();
@@ -231,7 +240,7 @@ class Component extends DCLogic {
         : 'max-width: 85%; background: #e8c15c; color: #081226; padding: 12px 16px; border-radius: 16px 4px 16px 16px; font-size: 15px; line-height: 1.6; font-weight: 500; white-space: pre-line'
     }));
     const inputMode = mode === 'holding' || mode === 'phone' || mode === 'sec_other';
-    return Object.assign(this.calcVals(), this.schedVals(), this.navVals(), this.proofVals(), this.marketVals(), this.noteVals(), {
+    return Object.assign(this.calcVals(), this.schedVals(), this.navVals(), this.proofVals(), this.marketVals(), this.noteVals(), this.thermoVals(), this.valueVals(), {
       msgs: shaped,
       choices: choices,
       showChoices: choices.length > 0,
