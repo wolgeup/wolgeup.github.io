@@ -66,15 +66,15 @@ class Component extends DCLogic {
   }
   proofVals() {
     const D = (this.DATA.proof || []);
-    let n = 0, ten = 0, best = -1, bestName = '';
+    let n = 0, ten = 0, best = -1, bestName = '', bestUL = false;
     const days = D.map((d) => {
       const items = d[1].map((x) => {
-        const v = x[2] === 'UL' ? 30 : x[2]; n++; if (v >= 10) ten++; if (v > best) { best = v; bestName = x[0]; }
-        return { name: x[0], when: x[1], pct: x[2] === 'UL' ? '상한가' : '+' + x[2].toFixed(1) + '%' };
+        const v = +x[2]; n++; if (v >= 10) ten++; if (v > best) { best = v; bestName = x[0]; bestUL = !!x[3]; }
+        return { name: x[0], when: x[1], pct: '+' + v.toFixed(1) + '%', ul: !!x[3] };
       });
       return { date: d[0], items: items, summary: items.length + '종목 수익 도달' };
     });
-    return { proofDays: days, proofCount: n, proofTen: ten, proofBest: n ? (best >= 29 ? '상한가' : '+' + best.toFixed(1) + '%') : '—', proofBestName: bestName };
+    return { proofDays: days, proofCount: n, proofTen: ten, proofBest: n ? '+' + best.toFixed(1) + '%' : '—', proofBestUL: n && bestUL, proofBestName: bestName };
   }
   openPage(id) {
     const ok = ['home', 'note', 'schedule', 'calc', 'proof', 'service', 'live', 'apply', 'consult'];
