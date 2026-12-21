@@ -103,7 +103,7 @@ class Component extends DCLogic {
   }
   navVals() {
     if (!this._hooked) { try { setTimeout(() => this.hookHistory(), 0); } catch (_) {} }
-    const NAMES = { market: '가장 빠른 시황', note: '오늘의 월급노트', schedule: '증시 일정', calc: '수익률 계산기', proof: '수익 인증', service: '무료로 드리는 것', live: '유튜브', apply: '무료방 신청', consult: '종목 상담 신청' };
+    const NAMES = { market: '가장 빠른 시황', note: '오늘 장 한눈에', schedule: '증시 일정', calc: '수익률 계산기', proof: '수익 인증', service: '무료로 드리는 것', live: '유튜브', apply: '무료방 신청', consult: '종목 상담 신청' };
     const page = this.state.page;
     const go = (id) => (e) => {
       if (e && e.preventDefault) e.preventDefault();
