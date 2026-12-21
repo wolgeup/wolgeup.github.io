@@ -111,7 +111,7 @@ class Component extends DCLogic {
     out.showChat = page === 'apply' || consult;
     out.applyKicker = consult ? 'CONSULT' : 'JOIN';
     out.applyTitle = consult ? '종목 상담 신청' : '무료방 신청';
-    out.applySub = consult ? '갖고 계신 종목을 남겨주시면 담당자가 확인해서 연락드려요.' : '텔레그램 주식비서와 똑같이 여기서 바로 신청하실 수 있어요.';
+    out.applySub = consult ? '갖고 계신 종목을 남겨주시면 담당자가 확인해서 연락드려요.' : '여기서 바로 신청하실 수 있어요.';
     return out;
   }
   calcVals() {
@@ -208,7 +208,7 @@ class Component extends DCLogic {
           window.WG_SUBMIT(lead).then(() => {
             this.push([bot('📱 번호를 받았어요.'), bot('✅ 신청 완료됐어요!'), bot('⚠️ 구독자 전용 정보예요. 방 안의 정보를 외부에 무단으로 유출·재배포하는 것을 금지하며, 무단 유출 시 법적 책임을 물을 수 있습니다.')], 'end');
           }).catch((err) => {
-            this.push([bot((err && err.wgMsg) || '잠시 연결이 원활하지 않아요. 번호를 한 번 더 보내주세요.\n(계속 안 되면 아래 텔레그램이나 문자로 신청해 주세요)')], 'phone');
+            this.push([bot((err && err.wgMsg) || '잠시 연결이 원활하지 않아요. 번호를 한 번 더 보내주세요.\n(계속 안 되면 아래 문자로 신청해 주세요)')], 'phone');
           });
         }
       }
