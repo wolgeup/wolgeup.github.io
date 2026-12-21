@@ -59,9 +59,15 @@
   function pathOf(el, root) { var p = []; while (el && el !== root) { var i = 0, s = el; while ((s = s.previousElementSibling)) i++; p.unshift(i); el = el.parentElement; } return el === root ? p : null; }
   function atPath(root, p) { var el = root; for (var i = 0; i < p.length && el; i++) el = el.children[p[i]]; return el; }
 
+  // 12/21 사장님: 한글 입력(IME) — 조합 중 다시 그리기·Enter 보내기 막음
+  var IME = { on: false, wait: false, comp: null };
+  document.addEventListener('compositionstart', function () { IME.on = true; }, true);
+  document.addEventListener('compositionend', function () { IME.on = false; if (IME.wait && IME.comp) { IME.wait = false; setTimeout(function () { IME.comp.__render(); }, 0); } }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.isComposing) e.preventDefault(); }, true);
   window.DCMount = function (Comp, root, tplEl) {
-    var tpl = tplEl.content, comp = new Comp({});
+    var tpl = tplEl.content, comp = new Comp({}); IME.comp = comp;
     comp.__render = function () {
+      if (IME.on) { IME.wait = true; return; }                 // 12/21: 한글 조합 중엔 다시 그리지 않음(자모 풀림 방지) → 조합 끝나면 한 번
       var act = document.activeElement, fp = null, sel = null;
       if (act && root.contains(act) && (act.tagName === 'INPUT' || act.tagName === 'SELECT')) { fp = pathOf(act, root); try { sel = [act.selectionStart, act.selectionEnd]; } catch (_) {} }
       var vals = comp.renderVals(), frag = document.createDocumentFragment();

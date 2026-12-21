@@ -195,7 +195,7 @@ class Component extends DCLogic {
       type: (e) => this.setState({ draft: e.target.value }),
       send: (e) => {
         e.preventDefault();
-        const v = (this.state.draft || '').trim();
+        const _in = e && e.target && e.target.querySelector ? e.target.querySelector('input') : null; const v = ((_in && _in.value) || '').trim();
         if (!v) return;
         if (mode === 'holding') this.push([me(v), bot(v + ' 맞으세요?')], 'hconfirm', { hold: v });
         else if (mode === 'sec_other') this.push([me(v), bot(this.consentText('🚀 구독자 전용 급등주 신청을 위해 아래 안내를 확인해 주세요.'))], 'consent', { secOther: v });
