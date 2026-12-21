@@ -7,8 +7,8 @@
 <meta name="description" content="바쁜 직장인을 위한 장중 단타 · 장 마감 종가매매 무료 추천">
 <meta property="og:title" content="주식으로 월급벌자">
 <meta property="og:description" content="월급은 회사에서, 한 달 월급 하나 더는 주식으로!">
-<meta property="og:image" content="logo.png?v=12211213">
-<link rel="icon" href="logo.png?v=12211213">
+<meta property="og:image" content="logo.png?v=12211237">
+<link rel="icon" href="logo.png?v=12211237">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -27,10 +27,11 @@ input,select{font-family:inherit}
 
 <header style="max-width: 1200px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
   <a href="#" onClick="{{ go_home }}" style="display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none">
-    <img src="logo.png?v=12211213" alt="주식으로 월급벌자 로고" style="width: 48px; height: 48px; border-radius: 50%; display: block">
+    <img src="logo.png?v=12211237" alt="주식으로 월급벌자 로고" style="width: 48px; height: 48px; border-radius: 50%; display: block">
     <span style="font-weight: 900; font-size: 20px; letter-spacing: -0.5px">주식으로 월급벌자</span>
   </a>
   <nav class="topnav" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
+    <a href="#market" onClick="{{ go_market }}" style="color: #c8d2e4; text-decoration: none">가장 빠른 시황</a>
     <a href="#note" onClick="{{ go_note }}" style="color: #c8d2e4; text-decoration: none">오늘의 월급노트</a>
     <a href="#schedule" onClick="{{ go_schedule }}" style="color: #c8d2e4; text-decoration: none">증시 일정</a>
     <a href="#calc" onClick="{{ go_calc }}" style="color: #c8d2e4; text-decoration: none">수익률 계산기</a>
@@ -52,13 +53,14 @@ input,select{font-family:inherit}
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <section style="background: radial-gradient(ellipse at 50% 0%, #1b3566 0%, #081226 62%); padding: 40px 20px 56px">
   <div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
-    <img src="logo.png?v=12211213" alt="주식으로 월급벌자 로고" style="width: 132px; height: 132px; border-radius: 50%; box-shadow: 0 0 40px rgba(232,193,92,.4)">
+    <img src="logo.png?v=12211237" alt="주식으로 월급벌자 로고" style="width: 132px; height: 132px; border-radius: 50%; box-shadow: 0 0 40px rgba(232,193,92,.4)">
     <span style="background: #000; color: #f2f2f5; font-size: 17px; font-weight: 700; padding: 6px 14px">월급은 회사에서, <span style="color: #e8c15c">한 달 월급 하나 더는 주식으로!</span></span>
     <h1 style="margin: 0; font-size: clamp(44px, 11vw, 76px); font-weight: 900; letter-spacing: -2px; line-height: 1.1; background: linear-gradient(180deg,#fff3cf 0%,#e8c15c 55%,#a87a22 100%); -webkit-background-clip: text; background-clip: text; color: transparent">주식으로 월급벌자</h1>
     <p style="margin: 0; color: #b8c4da; font-size: 16px; line-height: 1.6">바쁜 직장인을 위한 장중 단타 · 장 마감 종가매매 무료 추천</p>
   </div>
   <div style="max-width: 760px; margin: 32px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px">
     <a href="#apply" onClick="{{ go_apply }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 92px; padding: 0 20px; border-radius: 14px; text-decoration: none; font-weight: 900; font-size: 26px; letter-spacing: -0.5px; grid-column: 1 / -1; min-height: 104px; font-size: 30px; background: linear-gradient(180deg,#f5dc9c,#d9a93f); color: #081226; border: 2px solid #f5dc9c; box-shadow: 0 0 34px rgba(232,193,92,.5);">🚀 무료방 신청</a>
+    <a href="#market" onClick="{{ go_market }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 92px; padding: 0 20px; border-radius: 14px; text-decoration: none; font-weight: 900; font-size: 26px; letter-spacing: -0.5px; background: #050b18; color: #f0d48a; border: 2px solid #b8913a; box-shadow: 0 6px 18px rgba(0,0,0,.45), inset 0 0 0 1px rgba(232,193,92,.15); grid-column: 1 / -1;">⚡ 가장 빠른 시황</a>
     <a href="#consult" onClick="{{ go_consult }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 92px; padding: 0 20px; border-radius: 14px; text-decoration: none; font-weight: 900; font-size: 26px; letter-spacing: -0.5px; background: #050b18; color: #f0d48a; border: 2px solid #b8913a; box-shadow: 0 6px 18px rgba(0,0,0,.45), inset 0 0 0 1px rgba(232,193,92,.15);">💬 종목 상담 신청</a>
     <a href="#proof" onClick="{{ go_proof }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 92px; padding: 0 20px; border-radius: 14px; text-decoration: none; font-weight: 900; font-size: 26px; letter-spacing: -0.5px; background: #050b18; color: #f0d48a; border: 2px solid #b8913a; box-shadow: 0 6px 18px rgba(0,0,0,.45), inset 0 0 0 1px rgba(232,193,92,.15);">📈 수익 인증</a>
     <a href="#note" onClick="{{ go_note }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 92px; padding: 0 20px; border-radius: 14px; text-decoration: none; font-weight: 900; font-size: 26px; letter-spacing: -0.5px; background: #050b18; color: #f0d48a; border: 2px solid #b8913a; box-shadow: 0 6px 18px rgba(0,0,0,.45), inset 0 0 0 1px rgba(232,193,92,.15);">📰 오늘의 월급노트</a>
@@ -76,55 +78,117 @@ input,select{font-family:inherit}
 </a>
 </sc-if>
 
+<sc-if value="{{ show_market }}" hint-placeholder-val="{{ false }}">
+<section id="market" style="border-top: 1px solid #1a2d52">
+  <div style="max-width: 1000px; margin: 0 auto; padding: 64px 24px 96px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="color: #e8c15c; font-weight: 700; font-size: 14px; letter-spacing: 2px">MARKET</span>
+      <h2 style="margin: 0; font-size: 40px; font-weight: 900; letter-spacing: -1px">가장 빠른 시황</h2>
+      <p style="margin: 0; color: #a9b6cf; font-size: 17px; line-height: 1.7">장 시작 전, 장중, 장 마감 뒤까지 바쁜 직장인이 꼭 알아야 할 것만 빠르게 정리해 드려요.</p>
+    </div>
+    <div style="background: linear-gradient(135deg,#3a1018,#16244a); border: 1px solid #ff5a5a; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+      <strong style="font-size: 24px; font-weight: 900">🚨 장중에 갑자기 오르거나 빠지면, 바로 이유를 알려드려요</strong>
+      <span style="font-size: 16px; line-height: 1.7; color: #e3e8f2">"지금 왜 이렇게 빠지지?" "이 종목 왜 갑자기 떴지?" 궁금할 틈 없이, 지수·종목이 크게 움직이는 순간 원인과 대응을 정리해서 보내드려요.</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+      <sc-for list="{{ mkCards }}" as="m" hint-placeholder-count="3">
+        <div style="background: #102142; border: 1px solid #243a66; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><strong style="font-size: 19px">{{ m.title }}</strong><span style="font-size: 13px; color: #e8c15c; font-weight: 700">{{ m.time }}</span></div>
+          <span style="font-size: 15px; line-height: 1.7; color: #c8d2e4; white-space: pre-line">{{ m.body }}</span>
+          <sc-if value="{{ m.url }}"><a href="{{ m.url }}" target="_blank" rel="noopener" style="align-self: flex-start; color: #e8c15c; font-weight: 700; font-size: 15px; text-decoration: none">▶ {{ m.urlText }}</a></sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <div style="background: #0d1b38; border: 1px solid #243a66; border-radius: 16px; overflow: hidden">
+      <div style="padding: 16px 22px; background: #102142; border-bottom: 1px solid #243a66; display: flex; justify-content: space-between"><strong style="font-size: 18px">⚡ 오늘 장중 급변 브리핑</strong><span style="font-size: 13px; color: #a9b6cf">실시간 자동 갱신</span></div>
+      <sc-for list="{{ mkLive }}" as="b" hint-placeholder-count="3">
+        <div style="display: flex; gap: 16px; padding: 14px 22px; border-top: 1px solid #16284c; align-items: flex-start">
+          <span style="flex: none; font-weight: 900; color: #e8c15c; font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif">{{ b.t }}</span>
+          <span style="font-size: 15px; line-height: 1.6"><strong>{{ b.head }}</strong><br><span style="color: #a9b6cf">{{ b.why }}</span></span>
+        </div>
+      </sc-for>
+    </div>
+    <a href="#apply" onClick="{{ go_apply }}" style="align-self: center; background: #e8c15c; color: #081226; text-decoration: none; font-weight: 700; font-size: 18px; padding: 18px 34px; border-radius: 12px; box-shadow: 0 0 28px rgba(232,193,92,.45)">시황 실시간으로 받아보기 (무료)</a>
+  </div>
+</section>
+</sc-if>
 <sc-if value="{{ show_note }}" hint-placeholder-val="{{ true }}">
 <section id="note" style="border-top: 1px solid #1a2d52">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
-    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <span style="color: #e8c15c; font-weight: 700; font-size: 14px; letter-spacing: 2px">TODAY</span>
-        <h2 style="margin: 0; font-size: 40px; font-weight: 900; letter-spacing: -1px">오늘의 월급노트</h2>
-        <p style="margin: 0; color: #a9b6cf; font-size: 16px">출근 전에 이것만 보고 가세요. 매일 아침 자동으로 바뀝니다.</p>
+  <div style="max-width: 1200px; margin: 0 auto; padding: 56px 16px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="color: #e8c15c; font-weight: 700; font-size: 14px; letter-spacing: 2px">TODAY · {{ noteDate }}</span>
+        <h2 style="margin: 0; font-size: 34px; font-weight: 900; letter-spacing: -1px">오늘의 월급노트</h2>
       </div>
-      <span style="font-size: 14px; color: #8f9db8">{{ noteDate }} 07:30 기준</span>
+      <span style="display: inline-flex; align-items: center; gap: 8px; background: #e8c15c; color: #081226; font-weight: 800; font-size: 15px; padding: 8px 14px; border-radius: 999px"><span class="dot" style="width: 8px; height: 8px; border-radius: 50%; background: #c0392b"></span>{{ noteStamp }} 기준 · {{ noteEvery }}</span>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
-      <div style="background: #102142; border: 1px solid #243a66; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-        <span style="font-size: 14px; color: #a9b6cf; font-weight: 500">코스피200 야간선물</span>
-        <strong style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; color: {{ n_c0 }}">{{ n_v0 }}</strong>
-        <span style="font-size: 13px; color: #8f9db8">어젯밤 등락률</span>
+    <sc-if value="{{ noteSummary }}">
+      <div style="background: #102142; border: 1px solid #e8c15c; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 13px; color: #e8c15c; font-weight: 700">오늘 한 줄 요약</span>
+        <strong style="font-size: 17px; line-height: 1.5; color: #f2f2f5">{{ noteSummary }}</strong>
       </div>
-      <div style="background: #102142; border: 1px solid #243a66; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-        <span style="font-size: 14px; color: #a9b6cf; font-weight: 500">나스닥 선물</span>
-        <strong style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; color: {{ n_c1 }}">{{ n_v1 }}</strong>
-        <span style="font-size: 13px; color: #8f9db8">지금 등락률</span>
-      </div>
-      <div style="background: #102142; border: 1px solid #243a66; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-        <span style="font-size: 14px; color: #a9b6cf; font-weight: 500">어제 외국인·기관</span>
-        <strong style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; color: {{ n_c2 }}">{{ n_v2 }}</strong>
-        <span style="font-size: 13px; color: #8f9db8">코스피 순매수</span>
-      </div>
-      <div style="background: #102142; border: 1px solid #243a66; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-        <span style="font-size: 14px; color: #a9b6cf; font-weight: 500">원/달러 환율</span>
-        <strong style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; color: {{ n_c3 }}">{{ n_v3 }}</strong>
-        <span style="font-size: 13px; color: #8f9db8">어제 종가 대비</span>
-      </div>
+    </sc-if>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px">
+      <sc-for list="{{ noteQuotes }}" as="q">
+        <div style="background: #102142; border: 1px solid #243a66; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 3px; min-width: 0">
+          <div style="display: flex; flex-direction: column; gap: 0">
+            <span style="font-size: 14px; color: #c8d2e4; font-weight: 700">{{ q.name }}</span>
+            <span style="font-size: 11px; color: #8f9db8">{{ q.sub }}</span>
+          </div>
+          <strong style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; color: #f2f2f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ q.v }}</strong>
+          <strong style="font-size: 16px; color: {{ q.c }}">{{ q.pct }}</strong>
+          <sc-if value="{{ q.sp }}"><img src="{{ q.sp }}" alt="" style="width: 100%; height: 24px; display: block"></sc-if>
+          <sc-if value="{{ q.why }}"><span style="font-size: 12px; line-height: 1.5; color: #e8c15c">왜? {{ q.why }}</span></sc-if>
+        </div>
+      </sc-for>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
-      <div style="background: #102142; border: 1px solid #243a66; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-        <strong style="font-size: 18px">오늘 증시 일정</strong>
-        <ul style="margin: 0; padding-left: 18px; color: #c8d2e4; font-size: 15px; line-height: 1.9">
+    <sc-if value="{{ noteHasThemes }}">
+      <div style="background: #102142; border: 1px solid #243a66; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+        <strong style="font-size: 17px">🎯 오늘 볼 테마</strong>
+        <sc-for list="{{ noteThemes }}" as="t">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 15px; color: #f2f2f5"><strong style="color: #e8c15c">{{ t.name }}</strong> · {{ t.line }}</span>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px">
+              <sc-for list="{{ t.stocks }}" as="s">
+                <div style="background: #0d1b38; border: 1px solid #2c4472; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-size: 13px; color: #c8d2e4; font-weight: 700">{{ s.name }}</span>
+                  <span style="font-size: 14px; color: #f2f2f5">{{ s.v }} <strong style="color: {{ s.c }}">{{ s.pct }}</strong></span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-for list="{{ noteFlow }}" as="f">
+      <div style="background: #102142; border: 1px solid #243a66; border-radius: 14px; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px">
+        <span style="font-size: 14px; color: #a9b6cf; font-weight: 700">{{ f.label }} <span style="font-weight: 400; color: #8f9db8">· {{ f.sub }}</span></span>
+        <span style="font-size: 17px; font-weight: 800"><span style="color: {{ f.c }}">{{ f.v }}</span> <span style="color: #8f9db8">/</span> <span style="color: {{ f.c2 }}">{{ f.v2 }}</span></span>
+      </div>
+    </sc-for>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px">
+      <sc-for list="{{ noteGroups }}" as="g">
+        <div style="background: #102142; border: 1px solid #243a66; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; color: #e8c15c; font-weight: 700">{{ g.title }}</span>
+          <sc-for list="{{ g.rows }}" as="r">
+            <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 15px; border-top: 1px solid #1a2d52; padding-top: 6px">
+              <span style="color: #c8d2e4">{{ r.name }}</span>
+              <span style="white-space: nowrap"><span style="color: #f2f2f5">{{ r.v }}</span> <strong style="color: {{ r.c }}">{{ r.pct }}</strong></span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{ noteHasSched }}">
+      <div style="background: #102142; border: 1px solid #243a66; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+        <strong style="font-size: 17px">오늘 증시 일정</strong>
+        <ul style="margin: 0; padding-left: 18px; color: #c8d2e4; font-size: 15px; line-height: 1.8">
           <sc-for list="{{ noteSched }}" as="x"><li>{{ x }}</li></sc-for>
         </ul>
       </div>
-      <div style="background: #102142; border: 1px solid #e8c15c; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-        <strong style="font-size: 18px">어제 무료방 추천 결과</strong>
-        <ul style="margin: 0; padding-left: 18px; color: #c8d2e4; font-size: 15px; line-height: 1.9">
-          <sc-for list="{{ noteRes }}" as="x"><li>{{ x }}</li></sc-for>
-        </ul>
-        <a href="#apply" onClick="{{ go_apply }}" style="align-self: flex-start; background: #e8c15c; color: #081226; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 10px">오늘 종목 실시간으로 받기</a>
-      </div>
-    </div>
-    <p style="margin: 0; font-size: 13px; color: #8f9db8">{{ noteSrc }} · 참고용 정보이며 투자 판단과 책임은 본인에게 있습니다.</p>
+    </sc-if>
+    <a href="#apply" onClick="{{ go_apply }}" style="align-self: flex-start; background: #e8c15c; color: #081226; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 10px">오늘 종목 실시간으로 받기</a>
+    <p style="margin: 0; font-size: 12px; color: #8f9db8">{{ noteSrc }} · 참고용 정보이며 투자 판단과 책임은 본인에게 있습니다.</p>
   </div>
 </section>
 </sc-if>
@@ -369,7 +433,7 @@ input,select{font-family:inherit}
     </div>
     <div style="background: #102142; border: 1px solid #243a66; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
       <div style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #243a66; background: #0d1b38">
-        <img src="logo.png?v=12211213" alt="주식으로 월급벌자 로고" style="width: 40px; height: 40px; border-radius: 50%; display: block">
+        <img src="logo.png?v=12211237" alt="주식으로 월급벌자 로고" style="width: 40px; height: 40px; border-radius: 50%; display: block">
         <div style="display: flex; flex-direction: column">
           <strong style="font-size: 16px">주식비서</strong>
           <span style="font-size: 13px; color: #6fdc8c">● 지금 상담 가능</span>
@@ -391,9 +455,9 @@ input,select{font-family:inherit}
       </div>
       <sc-if value="{{ showInput }}" hint-placeholder-val="{{ false }}">
         <form onSubmit="{{ send }}" style="display: flex; gap: 10px; padding: 14px 16px; border-top: 1px solid #243a66; background: #0d1b38">
-          <label style="flex: 1; display: flex">
+          <label style="flex: 1; display: flex; min-width: 0">
             <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">답변 입력</span>
-            <input type="{{ inputType }}" data-ime="1" autocomplete="off" placeholder="{{ placeholder }}" style="flex: 1; height: 50px; border-radius: 12px; border: 1px solid #2c4472; background: #081226; color: #f2f2f5; padding: 0 16px; font-size: 16px">
+            <input type="{{ inputType }}" data-ime="1" autocomplete="off" placeholder="{{ placeholder }}" style="flex: 1; min-width: 0; height: 50px; border-radius: 12px; border: 1px solid #2c4472; background: #081226; color: #f2f2f5; padding: 0 16px; font-size: 16px">
           </label>
           <button type="submit" style="height: 50px; padding: 0 22px; border: none; border-radius: 12px; background: #e8c15c; color: #081226; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit">보내기</button>
         </form>
@@ -414,8 +478,8 @@ input,select{font-family:inherit}
 </footer>
 </div>
 </template>
-<script src="config.js?v=12211213"></script>
-<script src="dc_runtime.js?v=12211213"></script>
-<script src="app.js?v=12211213"></script>
+<script src="config.js?v=12211237"></script>
+<script src="dc_runtime.js?v=12211237"></script>
+<script src="app.js?v=12211237"></script>
 </body>
 </html>

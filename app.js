@@ -59,8 +59,10 @@ class Component extends DCLogic {
   }
   noteVals() {
     const N = this.DATA.note || {}, cards = N.cards || [], out = {};
-    for (let i = 0; i < 4; i++) { const c = cards[i] || {}; out['n_v' + i] = c.v || '—'; out['n_c' + i] = c.c || '#f2f2f5'; }
-    out.noteDate = N.date || ''; out.noteSched = N.sched || []; out.noteRes = N.res || []; out.noteSrc = N.src || '자료: 한국투자증권·한국거래소';
+    out.noteFlow = cards.filter((c) => c.v && c.v2); out.noteQuotes = N.quotes || []; out.noteGroups = N.groups || [];
+    out.noteThemes = (N.tcards || []).filter((t) => t.name); out.noteHasThemes = out.noteThemes.length > 0;
+    out.noteSummary = N.summary || ''; out.noteStamp = N.stamp || ''; out.noteEvery = N.phase === 'intra' ? '장중 10분마다 갱신' : '장 전·장중 10분마다 갱신';
+    out.noteDate = N.date || ''; out.noteSched = N.sched || []; out.noteHasSched = out.noteSched.length > 0; out.noteSrc = N.src || '자료: 한국투자증권·한국거래소';
     out.schedSrc = this.DATA.schedSrc || 'KIND·DART·38커뮤니케이션'; out.disclaimer = this.DATA.disclaimer || '';
     return out;
   }
@@ -77,7 +79,7 @@ class Component extends DCLogic {
     return { proofDays: days, proofCount: n, proofTen: ten, proofBest: n ? '+' + best.toFixed(1) + '%' : '—', proofBestUL: n && bestUL, proofBestName: bestName };
   }
   openPage(id) {
-    const ok = ['home', 'note', 'schedule', 'calc', 'proof', 'service', 'live', 'apply', 'consult'];
+    const ok = ['home', 'market', 'note', 'schedule', 'calc', 'proof', 'service', 'live', 'apply', 'consult'];
     if (ok.indexOf(id) < 0) id = 'home';
     const extra = (id === 'apply' || id === 'consult') ? this.flow(id) : {};
     this.setState(Object.assign({ page: id }, extra));
@@ -93,9 +95,15 @@ class Component extends DCLogic {
       window.addEventListener('popstate', (ev) => { const p = (ev.state && ev.state.p) || (location.hash || '').slice(1) || 'home'; this.openPage(p); });
     } catch (_) {}
   }
+  marketVals() {
+    const M = this.DATA.market || {};
+    const live = (M.live || []).map((b) => ({ t: b.t, head: b.head, why: b.why || '' }));
+    return { mkCards: (M.cards || []).map((m) => ({ title: m.title, time: m.time, body: m.body, url: m.url || '', urlText: m.urlText || '영상 보기' })),
+             mkLive: live.length ? live : [{ t: '', head: '오늘은 큰 급변이 없었어요', why: '' }] };
+  }
   navVals() {
     if (!this._hooked) { try { setTimeout(() => this.hookHistory(), 0); } catch (_) {} }
-    const NAMES = { note: '오늘의 월급노트', schedule: '증시 일정', calc: '수익률 계산기', proof: '수익 인증', service: '무료로 드리는 것', live: '유튜브', apply: '무료방 신청', consult: '종목 상담 신청' };
+    const NAMES = { market: '가장 빠른 시황', note: '오늘의 월급노트', schedule: '증시 일정', calc: '수익률 계산기', proof: '수익 인증', service: '무료로 드리는 것', live: '유튜브', apply: '무료방 신청', consult: '종목 상담 신청' };
     const page = this.state.page;
     const go = (id) => (e) => {
       if (e && e.preventDefault) e.preventDefault();
@@ -184,7 +192,7 @@ class Component extends DCLogic {
         : 'max-width: 85%; background: #e8c15c; color: #081226; padding: 12px 16px; border-radius: 16px 4px 16px 16px; font-size: 15px; line-height: 1.6; font-weight: 500; white-space: pre-line'
     }));
     const inputMode = mode === 'holding' || mode === 'phone' || mode === 'sec_other';
-    return Object.assign(this.calcVals(), this.schedVals(), this.navVals(), this.proofVals(), this.noteVals(), {
+    return Object.assign(this.calcVals(), this.schedVals(), this.navVals(), this.proofVals(), this.marketVals(), this.noteVals(), {
       msgs: shaped,
       choices: choices,
       showChoices: choices.length > 0,
