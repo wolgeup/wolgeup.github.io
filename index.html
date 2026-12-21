@@ -7,8 +7,8 @@
 <meta name="description" content="바쁜 직장인을 위한 장중 단타 · 장 마감 종가매매 무료 추천">
 <meta property="og:title" content="주식으로 월급벌자">
 <meta property="og:description" content="월급은 회사에서, 한 달 월급 하나 더는 주식으로!">
-<meta property="og:image" content="logo.png?v=12211340">
-<link rel="icon" href="logo.png?v=12211340">
+<meta property="og:image" content="logo.png?v=12211350">
+<link rel="icon" href="logo.png?v=12211350">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -27,7 +27,7 @@ input,select{font-family:inherit}
 
 <header style="max-width: 1200px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
   <a href="#" onClick="{{ go_home }}" style="display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none">
-    <img src="logo.png?v=12211340" alt="주식으로 월급벌자 로고" style="width: 48px; height: 48px; border-radius: 50%; display: block">
+    <img src="logo.png?v=12211350" alt="주식으로 월급벌자 로고" style="width: 48px; height: 48px; border-radius: 50%; display: block">
     <span style="font-weight: 900; font-size: 20px; letter-spacing: -0.5px">주식으로 월급벌자</span>
   </a>
   <nav class="topnav" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
@@ -53,7 +53,7 @@ input,select{font-family:inherit}
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <section style="background: radial-gradient(ellipse at 50% 0%, #1b3566 0%, #081226 62%); padding: 40px 20px 56px">
   <div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
-    <img src="logo.png?v=12211340" alt="주식으로 월급벌자 로고" style="width: 132px; height: 132px; border-radius: 50%; box-shadow: 0 0 40px rgba(232,193,92,.4)">
+    <img src="logo.png?v=12211350" alt="주식으로 월급벌자 로고" style="width: 132px; height: 132px; border-radius: 50%; box-shadow: 0 0 40px rgba(232,193,92,.4)">
     <span style="background: #000; color: #f2f2f5; font-size: 17px; font-weight: 700; padding: 6px 14px">월급은 회사에서, <span style="color: #e8c15c">한 달 월급 하나 더는 주식으로!</span></span>
     <h1 style="margin: 0; font-size: clamp(44px, 11vw, 76px); font-weight: 900; letter-spacing: -2px; line-height: 1.1; background: linear-gradient(180deg,#fff3cf 0%,#e8c15c 55%,#a87a22 100%); -webkit-background-clip: text; background-clip: text; color: transparent">주식으로 월급벌자</h1>
     <p style="margin: 0; color: #b8c4da; font-size: 16px; line-height: 1.6">바쁜 직장인을 위한 장중 단타 · 장 마감 종가매매 무료 추천</p>
@@ -195,34 +195,80 @@ input,select{font-family:inherit}
 
 <sc-if value="{{ show_schedule }}" hint-placeholder-val="{{ true }}">
 <section id="schedule" style="border-top: 1px solid #1a2d52">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 28px">
-    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <span style="color: #e8c15c; font-weight: 700; font-size: 14px; letter-spacing: 2px">CALENDAR</span>
-        <h2 style="margin: 0; font-size: 40px; font-weight: 900; letter-spacing: -1px">이번 주 증시 일정</h2>
-        <p style="margin: 0; color: #a9b6cf; font-size: 16px">신규상장·공모주 청약·실적·해외 지표를 한눈에. 매일 자동으로 바뀝니다.</p>
+  <div style="max-width: 1200px; margin: 0 auto; padding: 56px 16px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="color: #e8c15c; font-weight: 700; font-size: 14px; letter-spacing: 2px">CALENDAR</span>
+      <h2 style="margin: 0; font-size: 34px; font-weight: 900; letter-spacing: -1px">증시 일정</h2>
+      <p style="margin: 0; color: #a9b6cf; font-size: 15px">날짜를 누르면 그날 일정 자세히 · 🔥 = 꼭 볼 일정 · 미국 일정은 한국시각</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between">
+      <div style="display: flex; gap: 6px">
+        <sc-for list="{{ calViews }}" as="v"><button type="button" onClick="{{ v.pick }}" style="{{ v.style }}">{{ v.label }}</button></sc-for>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px">
-        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
-          <button type="button" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+      <div style="display: flex; gap: 6px; align-items: center">
+        <button type="button" onClick="{{ calPrev }}" style="min-width: 40px; height: 40px; border-radius: 10px; border: 1px solid #2c4472; background: transparent; color: #c8d2e4; font-size: 18px; cursor: pointer">‹</button>
+        <strong style="font-size: 16px; min-width: 120px; text-align: center">{{ calTitle }}</strong>
+        <button type="button" onClick="{{ calNext }}" style="min-width: 40px; height: 40px; border-radius: 10px; border: 1px solid #2c4472; background: transparent; color: #c8d2e4; font-size: 18px; cursor: pointer">›</button>
+      </div>
+    </div>
+    <div style="display: flex; gap: 6px; flex-wrap: wrap">
+      <sc-for list="{{ calTabs }}" as="t"><button type="button" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+    </div>
+    <sc-if value="{{ calIsWeek }}">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px">
+        <sc-for list="{{ calWeek }}" as="d">
+          <div onClick="{{ d.pick }}" style="{{ d.boxStyle }}">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px">
+              <strong style="font-size: 16px">{{ d.label }}</strong>
+              <span style="display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end"><sc-for list="{{ d.badges }}" as="b"><span style="{{ b.style }}">{{ b.t }}</span></sc-for></span>
+            </div>
+            <sc-for list="{{ d.items }}" as="it">
+              <div style="display: flex; flex-direction: column; gap: 1px; border-top: 1px solid #1a2d52; padding-top: 6px">
+                <span style="font-size: 11px; font-weight: 700; color: {{ it.c }}">{{ it.tag }}</span>
+                <span style="font-size: 14px; line-height: 1.45; color: #e6ebf5">{{ it.text }}</span>
+              </div>
+            </sc-for>
+            <sc-if value="{{ d.more }}"><span style="font-size: 13px; color: #e8c15c">+ {{ d.more }}개 더 · 눌러서 보기</span></sc-if>
+            <sc-if value="{{ d.empty }}"><span style="font-size: 13px; color: #8f9db8">해당 일정 없음</span></sc-if>
+          </div>
         </sc-for>
       </div>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
-      <sc-for list="{{ days }}" as="d" hint-placeholder-count="5">
-        <div style="{{ d.boxStyle }}">
-          <div style="display: flex; justify-content: space-between; align-items: baseline"><strong style="font-size: 17px">{{ d.name }}</strong><span style="font-size: 13px; color: #8f9db8">{{ d.date }}</span></div>
-          <sc-for list="{{ d.items }}" as="it" hint-placeholder-count="2">
-            <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 10px; background: #0b1830">
-              <span style="{{ it.tagStyle }}">{{ it.tag }}</span>
-              <span style="font-size: 14px; color: #e3e8f2; line-height: 1.5">{{ it.text }}</span>
-            </div>
-          </sc-for>
-          <sc-if value="{{ d.empty }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #7f8ea9">해당 일정 없음</span></sc-if>
+    </sc-if>
+    <sc-if value="{{ calIsMonth }}">
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+        <sc-for list="{{ calHead }}" as="h"><span style="text-align: center; font-size: 12px; color: {{ h.c }}; font-weight: 700; padding: 4px 0">{{ h.t }}</span></sc-for>
+        <sc-for list="{{ calCells }}" as="c">
+          <div onClick="{{ c.pick }}" style="{{ c.style }}">
+            <span style="font-size: 13px; font-weight: 700; color: {{ c.dc }}">{{ c.d }}</span>
+            <sc-if value="{{ c.hot }}"><span style="font-size: 11px">🔥</span></sc-if>
+            <span style="display: flex; gap: 2px; flex-wrap: wrap; justify-content: center"><sc-for list="{{ c.dots }}" as="o"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ o }}"></span></sc-for></span>
+            <sc-if value="{{ c.short }}"><span style="font-size: 10px; line-height: 1.2; color: #c8d2e4; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-all; width: 100%; max-height: 24px">{{ c.short }}</span></sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #a9b6cf">
+        <sc-for list="{{ calLegend }}" as="l"><span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{ l.c }}"></span>{{ l.t }}</span></sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ calSel }}">
+      <div id="cal-detail" style="background: #102142; border: 1px solid #e8c15c; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+          <strong style="font-size: 18px">📅 {{ calSel.label }} 일정</strong>
+          <span style="display: flex; gap: 4px; flex-wrap: wrap"><sc-for list="{{ calSel.badges }}" as="b"><span style="{{ b.style }}">{{ b.t }}</span></sc-for></span>
         </div>
-      </sc-for>
-    </div>
-    <p style="margin: 0; font-size: 13px; color: #8f9db8">일정은 {{ schedSrc }} 기준이며 바뀔 수 있습니다.</p>
+        <sc-for list="{{ calSel.items }}" as="it">
+          <div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid #243a66; padding-top: 8px">
+            <span style="font-size: 11px; font-weight: 700; color: {{ it.c }}">{{ it.tag }}</span>
+            <strong style="font-size: 15px; line-height: 1.45; color: #f2f2f5">{{ it.text }}</strong>
+            <sc-for list="{{ it.lines }}" as="ln"><span style="font-size: 13px; line-height: 1.5; color: #c8d2e4">· {{ ln }}</span></sc-for>
+            <sc-if value="{{ it.interp }}"><span style="font-size: 13px; line-height: 1.5; color: #e8c15c">💡 우리 한 줄: {{ it.interp }}</span></sc-if>
+            <sc-if value="{{ it.relText }}"><span style="font-size: 13px; color: #8fb4ff">관련주: {{ it.relText }}</span></sc-if>
+          </div>
+        </sc-for>
+        <sc-if value="{{ calSel.empty }}"><span style="font-size: 14px; color: #8f9db8">해당 일정 없음</span></sc-if>
+      </div>
+    </sc-if>
+    <p style="margin: 0; font-size: 12px; color: #8f9db8">일정은 {{ schedSrc }} 기준이며 바뀔 수 있습니다. 보호예수는 상장 때 공시된 매각제한 기간으로 계산한 날짜예요.</p>
   </div>
 </section>
 </sc-if>
@@ -433,7 +479,7 @@ input,select{font-family:inherit}
     </div>
     <div style="background: #102142; border: 1px solid #243a66; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
       <div style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #243a66; background: #0d1b38">
-        <img src="logo.png?v=12211340" alt="주식으로 월급벌자 로고" style="width: 40px; height: 40px; border-radius: 50%; display: block">
+        <img src="logo.png?v=12211350" alt="주식으로 월급벌자 로고" style="width: 40px; height: 40px; border-radius: 50%; display: block">
         <div style="display: flex; flex-direction: column">
           <strong style="font-size: 16px">주식비서</strong>
           <span style="font-size: 13px; color: #6fdc8c">● 지금 상담 가능</span>
@@ -478,8 +524,8 @@ input,select{font-family:inherit}
 </footer>
 </div>
 </template>
-<script src="config.js?v=12211340"></script>
-<script src="dc_runtime.js?v=12211340"></script>
-<script src="app.js?v=12211340"></script>
+<script src="config.js?v=12211350"></script>
+<script src="dc_runtime.js?v=12211350"></script>
+<script src="app.js?v=12211350"></script>
 </body>
 </html>

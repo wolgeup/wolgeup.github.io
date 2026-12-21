@@ -2,20 +2,59 @@ class Component extends DCLogic {
   get DATA() { return window.WG_DATA || {}; }
   constructor(p){ super(p); this.state = { page: 'home', sel: { style: [], sec: [] }, draft: '', msgs: null, mode: 'menu', menu: '', hold: '', tab: '전체', c: { buy:'10000', sell:'10500', qty:'100', fee:'0.015', a1:'12000', aq1:'50', a2:'9000', aq2:'50', tb:'10000', tq:'100', mg:'300', mc:'3000' } }; }
   schedVals() {
+    // 12/21 사장님: 증시 일정 = 주간/월간 달력 · 🔥 핵심 · 휴장·폐장·미국 휴장·조기 마감·만기 배지 · 날짜 누르면 상세(사업·공모가·유통물량·경쟁률·보호예수·관련주·우리 한 줄)
     const TAGC = { '상장·공모': '#e8c15c', '실적': '#7fd1a8', '해외': '#8fb4ff', '공시·이벤트': '#f0a3c4' };
-    const D = (this.DATA.schedule || []);
-    const tab = this.state.tab;
-    const tabs = ['전체', '상장·공모', '실적', '해외', '공시·이벤트'].map((l) => ({
-      label: l,
-      pick: () => this.setState({ tab: l }),
-      style: 'min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; ' + (l === tab ? 'background: #e8c15c; color: #081226; border: 1px solid #e8c15c' : 'background: transparent; color: #c8d2e4; border: 1px solid #2c4472')
-    }));
-    const days = D.map((d, i) => {
-      const items = (d.holiday ? [{ tag: '휴장', text: d.holiday, tagStyle: 'align-self: flex-start; font-size: 12px; font-weight: 700; color: #b8bfcc' }] : []).concat(d.items.filter((x) => tab === '전체' || x[0] === tab).map((x) => ({ tag: x[0], text: x[1], tagStyle: 'align-self: flex-start; font-size: 12px; font-weight: 700; color: ' + TAGC[x[0]] })));
-      return { name: d.name, date: d.date, items: items, empty: items.length === 0,
-        boxStyle: (d.holiday ? 'background: #2b3038; color: #b8bfcc; border: 1px solid ' + (i === 0 ? '#e8c15c' : '#3b414c') : 'background: #102142; border: 1px solid ' + (i === 0 ? '#e8c15c' : '#243a66')) + '; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-height: 180px' };
-    });
-    return { tabs: tabs, days: days };
+    const C = this.DATA.cal || { months: [], days: {}, today: '' };
+    const st = this.state, view = st.calView || 'week', tab = st.calTab || '전체';
+    const today = C.today || '', days = C.days || {};
+    const btn = (on) => 'min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; ' + (on ? 'background: #e8c15c; color: #081226; border: 1px solid #e8c15c' : 'background: transparent; color: #c8d2e4; border: 1px solid #2c4472');
+    const badge = (b) => ({ t: b.t, style: 'font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 6px; border: 1px solid ' + b.c + '; color: ' + b.c });
+    const pass = (it) => tab === '전체' || (tab === '🔥 핵심' ? it.hot : it.tab === tab);
+    const conv = (it) => ({ tag: (it.hot ? '🔥 ' : '') + it.tab, c: TAGC[it.tab] || '#c8d2e4', text: it.text, lines: it.lines || [], interp: it.interp || '', relText: (it.rel || []).join(' · ') });
+    const pick = (k) => () => { this.setState({ calSel: k }); setTimeout(() => { const e = document.getElementById('cal-detail'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); };
+    const add = (k, n) => { const d = new Date(k + 'T00:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    const lab = (k) => { const d = new Date(k + 'T00:00:00'); return (d.getMonth() + 1) + '/' + d.getDate() + '(' + '일월화수목금토'[d.getDay()] + ')'; };
+    const out = {
+      calViews: [['week', '주간'], ['month', '월간']].map(([k, l]) => ({ label: l, pick: () => this.setState({ calView: k }), style: btn(view === k) })),
+      calTabs: ['전체', '🔥 핵심', '상장·공모', '실적', '해외', '공시·이벤트'].map((l) => ({ label: l, pick: () => this.setState({ calTab: l }), style: btn(tab === l) })),
+      calIsWeek: view === 'week', calIsMonth: view === 'month',
+      calLegend: Object.keys(TAGC).map((k) => ({ t: k, c: TAGC[k] })),
+      calHead: '월화수목금토일'.split('').map((t, i) => ({ t: t, c: i === 5 ? '#8fb4ff' : i === 6 ? '#ff5a5f' : '#a9b6cf' }))
+    };
+    if (view === 'week') {
+      let mon = today ? add(today, -((new Date(today + 'T00:00:00').getDay() + 6) % 7)) : '';
+      const wk = st.calWeek || 0; if (mon) mon = add(mon, wk * 7);
+      out.calTitle = mon ? (wk === 0 ? '이번 주' : wk === 1 ? '다음 주' : wk === -1 ? '지난주' : lab(mon) + ' 주') : '';
+      out.calPrev = () => this.setState({ calWeek: (st.calWeek || 0) - 1 }); out.calNext = () => this.setState({ calWeek: (st.calWeek || 0) + 1 });
+      out.calWeek = [0, 1, 2, 3, 4].map((i) => {
+        const k = mon ? add(mon, i) : '', v = days[k] || { items: [], badges: [] };
+        const its = (v.items || []).filter(pass), hol = !!v.hol;
+        return { label: lab(k) + (k === today ? ' · 오늘' : ''), badges: (v.badges || []).map(badge), items: its.slice(0, 5).map(conv), more: its.length > 5 ? its.length - 5 : 0, empty: its.length === 0, pick: pick(k),
+          boxStyle: (hol ? 'background: #2b3038; border: 1px solid #3b414c' : 'background: #102142; border: 1px solid ' + (k === today ? '#e8c15c' : '#243a66')) + '; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; min-width: 0' };
+      });
+    } else {
+      const ms = C.months || [], mi = Math.max(0, Math.min(ms.length - 1, st.calMonth || 0)), M = ms[mi] || { weeks: [], title: '' };
+      out.calTitle = M.title;
+      out.calPrev = () => this.setState({ calMonth: Math.max(0, mi - 1) }); out.calNext = () => this.setState({ calMonth: Math.min(ms.length - 1, mi + 1) });
+      out.calCells = [].concat(...M.weeks).map((k, i) => {
+        if (!k) return { d: '', dots: [], hot: false, short: '', dc: '#8f9db8', pick: () => {}, style: 'min-height: 58px' };
+        const v = days[k] || { items: [] }, its = (v.items || []).filter(pass), wd = i % 7, sel = st.calSel === k;
+        const dots = [...new Set(its.map((x) => TAGC[x.tab]))].slice(0, 4);
+        const rank = (x) => (x.hot ? 0 : 2) + (/물량 부담/.test(x.text) ? 3 : 0) + (x.tab === '상장·공모' || x.tab === '해외' ? 0 : 1);
+        const top = its.slice().sort((a, b) => rank(a) - rank(b))[0];
+        return { d: Number(k.slice(8)), dots: dots, hot: its.some((x) => x.hot), short: v.hol ? '휴장' : top ? top.text.replace(/^[^가-힣A-Za-z0-9]+/, '').replace(/^(신규상장|공모주 청약 (시작|마감)|보호예수 해제|물량 부담|잠정실적 발표) — /, (m, k) => ({ '신규상장': '상장 ', '보호예수 해제': '해제 ', '물량 부담': '' }[k] || '')).slice(0, 12) : '', pick: pick(k),
+          dc: wd === 5 ? '#8fb4ff' : wd === 6 || v.hol ? '#ff5a5f' : '#f2f2f5',
+          style: 'min-height: 58px; border-radius: 8px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; min-width: 0; text-align: center; ' +
+            (v.hol ? 'background: #2b3038; ' : 'background: #102142; ') + 'border: 1px solid ' + (sel ? '#e8c15c' : k === today ? '#c9a54a' : '#1f3360') };
+      });
+    }
+    const sk = st.calSel || today, sv = days[sk];
+    if (sk) {
+      const its = ((sv && sv.items) || []).filter(pass);
+      out.calSel = { label: lab(sk), badges: ((sv && sv.badges) || []).map(badge), items: its.map(conv), empty: its.length === 0 };
+    } else out.calSel = null;
+    out.days = []; out.tabs = [];
+    return out;
   }
   flow(kind) {
     const bot = (t) => ({ who: 'bot', text: t });
