@@ -79,7 +79,6 @@ class Component extends DCLogic {
   openPage(id) {
     const ok = ['home', 'note', 'schedule', 'calc', 'proof', 'service', 'live', 'apply', 'consult'];
     if (ok.indexOf(id) < 0) id = 'home';
-    { const C = window.WG_CFG || {}; if (!C.endpoint && C.botLink && (id === 'apply' || id === 'consult')) { location.href = C.botLink; return; } }   // 12/21 임시: 저장 주소 없으면 신청 = 텔레그램 비서
     const extra = (id === 'apply' || id === 'consult') ? this.flow(id) : {};
     this.setState(Object.assign({ page: id }, extra));
     try { window.scrollTo(0, 0); } catch (_) {}
