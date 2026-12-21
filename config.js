@@ -5,7 +5,7 @@ window.WG_CFG = { form: "https://docs.google.com/forms/d/e/1FAIpQLSepoM2K3FddM5-
   window.WG_SUBMIT = function (lead) {
     var C = window.WG_CFG, test = /[?&]test=1/.test(location.search);
     var day = new Date().toISOString().slice(0, 10), k = 'wg_n_' + day, n = +(localStorage.getItem(k) || 0);
-    if (n >= 3 && !test) return Promise.reject({ wgMsg: '오늘은 이미 신청하셨어요. 담당자가 곧 연락드려요.' });
+    if (n >= 3 && !test) return Promise.reject({ wgMsg: '오늘은 이미 신청하셨어요. 곧 연락드려요.' });
     if (Date.now() - t0 < 3000) return Promise.reject({});
     var v = { menu: lead.menu, styles: (lead.styles || []).join(', '), sectors: (lead.sectors || []).join(', '), hold: String(lead.hold || '').slice(0, 80),
               phone: lead.phone, test: test ? '1' : '', ua: navigator.userAgent.slice(0, 120), at: new Date().toISOString(), nonce: Math.random().toString(36).slice(2, 10) };

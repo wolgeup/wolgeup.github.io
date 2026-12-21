@@ -11,9 +11,9 @@ class Component extends DCLogic {
       style: 'min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; ' + (l === tab ? 'background: #e8c15c; color: #081226; border: 1px solid #e8c15c' : 'background: transparent; color: #c8d2e4; border: 1px solid #2c4472')
     }));
     const days = D.map((d, i) => {
-      const items = d.items.filter((x) => tab === '전체' || x[0] === tab).map((x) => ({ tag: x[0], text: x[1], tagStyle: 'align-self: flex-start; font-size: 12px; font-weight: 700; color: ' + TAGC[x[0]] }));
+      const items = (d.holiday ? [{ tag: '휴장', text: d.holiday, tagStyle: 'align-self: flex-start; font-size: 12px; font-weight: 700; color: #b8bfcc' }] : []).concat(d.items.filter((x) => tab === '전체' || x[0] === tab).map((x) => ({ tag: x[0], text: x[1], tagStyle: 'align-self: flex-start; font-size: 12px; font-weight: 700; color: ' + TAGC[x[0]] })));
       return { name: d.name, date: d.date, items: items, empty: items.length === 0,
-        boxStyle: 'background: #102142; border: 1px solid ' + (i === 0 ? '#e8c15c' : '#243a66') + '; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-height: 180px' };
+        boxStyle: (d.holiday ? 'background: #2b3038; color: #b8bfcc; border: 1px solid ' + (i === 0 ? '#e8c15c' : '#3b414c') : 'background: #102142; border: 1px solid ' + (i === 0 ? '#e8c15c' : '#243a66')) + '; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-height: 180px' };
     });
     return { tabs: tabs, days: days };
   }
@@ -22,7 +22,7 @@ class Component extends DCLogic {
     if (kind === 'consult') return { msgs: [bot('💬 종목 상담 신청이에요.\n종목진단과 매수·매도 타점을 알려 드려요.'), bot(this.ASK_HOLD())], mode: 'holding', menu: 'consult', hold: '', draft: '', sel: { style: [], sec: [] } };
     return { msgs: [bot('🚀 매일 10% 이상 급등주 무료방 신청이에요.'), bot(this.STYLE_P)], mode: 'style', menu: 'interest', hold: '', draft: '', sel: { style: [], sec: [] } };
   }
-  ASK_HOLD() { return '갖고 계신 종목을 보내주세요.\n(예: 삼성전자 5만원 10주)\n가격·수량은 안 쓰셔도 돼요.\n없으시면 \'건너뛰기\'를 눌러주세요.\n※ 보내주신 내용은 담당자에게 전달돼요.'; }
+  ASK_HOLD() { return '갖고 계신 종목을 보내주세요.\n(예: 삼성전자 5만원 10주)\n가격·수량은 안 쓰셔도 돼요.\n없으시면 \'건너뛰기\'를 눌러주세요.'; }
   get STYLE_P() { return '좋아하는 투자 스타일을 골라주세요.\n여러 개 골라도 돼요.\n다 고르면 \'다 골랐어요\'를 눌러주세요.'; }
   get SEC_P() { return '관심 있는 분야도 골라주세요.\n여러 개 골라도 돼요.\n없으면 \'선택하지 않고 넘어가기\'를 눌러주세요.'; }
   chipVals(mode, me, bot) {
@@ -111,7 +111,7 @@ class Component extends DCLogic {
     out.showChat = page === 'apply' || consult;
     out.applyKicker = consult ? 'CONSULT' : 'JOIN';
     out.applyTitle = consult ? '종목 상담 신청' : '무료방 신청';
-    out.applySub = consult ? '갖고 계신 종목을 남겨주시면 담당자가 확인해서 연락드려요.' : '여기서 바로 신청하실 수 있어요.';
+    out.applySub = consult ? '갖고 계신 종목을 남겨주시면 종목진단과 매수·매도 타점을 알려 드려요.' : '여기서 바로 신청하실 수 있어요.';
     return out;
   }
   calcVals() {
