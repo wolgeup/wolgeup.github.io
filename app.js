@@ -137,7 +137,7 @@ class Component extends DCLogic {
   hookHistory() {
     if (this._hooked) return; this._hooked = true;
     try {
-      const h = (location.hash || '').slice(1);
+      const h = ((location.hash || '').slice(1) === 'free') ? 'apply' : (location.hash || '').slice(1);
       if (h && h !== 'home') { history.replaceState({ p: 'home' }, '', location.pathname + location.search); history.pushState({ p: h }, '', '#' + h); this.openPage(h); }
       else history.replaceState({ p: 'home' }, '', location.pathname + location.search);
       window.addEventListener('popstate', (ev) => { const p = (ev.state && ev.state.p) || (location.hash || '').slice(1) || 'home'; this.openPage(p); });
