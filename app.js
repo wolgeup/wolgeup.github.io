@@ -147,7 +147,7 @@ class Component extends DCLogic {
     const M = this.DATA.market || {};
     const live = (M.live || []).map((b) => ({ t: b.t, head: b.head, why: b.why || '' }));
     return { mkCards: (M.cards || []).map((m) => ({ title: m.title, time: m.time, body: m.body, url: m.url || '', urlText: m.urlText || '영상 보기' })),
-             mkLive: live.length ? live : [{ t: '', head: '오늘은 큰 급변이 없었어요', why: '' }] };
+             mkLive: live.length ? live : [{ t: '', head: '오늘은 아직 급변이 없어요', why: '' }] };
   }
   navVals() {
     if (!this._hooked) { try { setTimeout(() => this.hookHistory(), 0); } catch (_) {} }
