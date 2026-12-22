@@ -4,6 +4,17 @@ window.WG_CFG = { form: "https://docs.google.com/forms/d/e/1FAIpQLSepoM2K3FddM5-
   var t0 = Date.now();
   /* 12/21 사장님: 유튜브(롱폼·쇼츠·프로필·라이브)에서 온 신청 = 출처 꼬리표 ?from=yt_long_… → 이 창 안에선 계속 기억 → 신청 때 같이 저장 */
   try { var m = /[?&]from=([A-Za-z0-9_-]{1,64})/.exec(location.search); if (m) sessionStorage.setItem('wg_from', m[1]); } catch (e) {}
+  /* 12/22 사장님: 방문 통계(무료·로그인 X) — 페이지·출처 꼬리표·들어온 사이트 이름·오늘 첫 방문 여부만 → 방문 기록 구글 폼 (IP·기기·번호 X · ?test=1 은 안 셈) */
+  try {
+    if (!/[?&]test=1/.test(location.search) && /github\.io$/.test(location.hostname)) {
+      var dk = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), first = '0', fr = '', rf = '';
+      try { if (localStorage.getItem('wg_vday') !== dk) { localStorage.setItem('wg_vday', dk); first = '1'; } } catch (e) {}
+      try { fr = sessionStorage.getItem('wg_from') || ''; } catch (e) {}
+      try { if (document.referrer) { var rh = new URL(document.referrer).hostname; if (rh !== location.hostname) rf = rh; } } catch (e) {}
+      var vb = new URLSearchParams(); vb.append('entry.1019548185', location.pathname); vb.append('entry.1912669747', fr); vb.append('entry.1686891914', rf); vb.append('entry.1427722537', first);
+      fetch('https://docs.google.com/forms/d/e/1FAIpQLSdXJwBU41trB9OCQ8otX8lDH6TwDDX7a9DSqB9p4pfMZuGusA/formResponse', { method: 'POST', mode: 'no-cors', body: vb, keepalive: true }).catch(function () {});
+    }
+  } catch (e) {}
   window.WG_SUBMIT = function (lead) {
     var C = window.WG_CFG, test = /[?&]test=1/.test(location.search);
     var day = new Date().toISOString().slice(0, 10), k = 'wg_n_' + day, n = +(localStorage.getItem(k) || 0);
