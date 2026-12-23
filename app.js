@@ -127,7 +127,7 @@ class Component extends DCLogic {
     return { proofDays: days, proofCount: n, proofTen: ten, proofBest: n ? '+' + best.toFixed(1) + '%' : '—', proofBestUL: n && bestUL, proofBestName: bestName };
   }
   openPage(id) {
-    const ok = ['home', 'market', 'note', 'schedule', 'thermo', 'value', 'calc', 'proof', 'service', 'live', 'apply', 'consult'];
+    const ok = ['home', 'market', 'note', 'schedule', 'thermo', 'value', 'diag', 'calc', 'proof', 'service', 'live', 'apply', 'consult'];
     if (ok.indexOf(id) < 0) id = 'home';
     const extra = (id === 'apply' || id === 'consult') ? this.flow(id) : {};
     this.setState(Object.assign({ page: id }, extra));
@@ -151,7 +151,7 @@ class Component extends DCLogic {
   }
   navVals() {
     if (!this._hooked) { try { setTimeout(() => this.hookHistory(), 0); } catch (_) {} }
-    const NAMES = { market: '가장 빠른 시황', note: '오늘 장 한눈에', schedule: '증시 일정', thermo: '시장 체온계', value: '밸류에이션', calc: '수익률 계산기', proof: '수익 인증', service: '무료로 드리는 것', live: '유튜브', apply: '무료방 신청', consult: '종목 상담 신청' };
+    const NAMES = { market: '가장 빠른 시황', note: '오늘 장 한눈에', schedule: '증시 일정', thermo: '시장 체온계', value: '밸류에이션', diag: '종목 진단', calc: '수익률 계산기', proof: '수익 인증', service: '무료로 드리는 것', live: '유튜브', apply: '무료방 신청', consult: '종목 상담 신청' };
     const page = this.state.page;
     const go = (id) => (e) => {
       if (e && e.preventDefault) e.preventDefault();
@@ -274,7 +274,7 @@ class Component extends DCLogic {
 
 // ── 데이터 불러오기 → 그리기 ──
 (function () {
-  function go() { window.WG_APP = window.DCMount(Component, document.getElementById('root'), document.getElementById('dc')); }
+  function go() { window.WG_APP = window.DCMount(Component, document.getElementById('root'), document.getElementById('dc')); if (window.WG_DIAG) window.WG_DIAG.hook(window.WG_APP); }
   fetch('data.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' }).then(function (r) { return r.json(); })
     .then(function (d) { window.WG_DATA = d; go(); }).catch(function () { window.WG_DATA = {}; go(); });
 })();
