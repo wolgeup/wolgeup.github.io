@@ -77,7 +77,8 @@ class Component extends DCLogic {
   hookHistory() {
     if (this._hooked) return; this._hooked = true;
     try {
-      const h = ((location.hash || '').slice(1) === 'free') ? 'apply' : (location.hash || '').slice(1);
+      let h = ((location.hash || '').slice(1) === 'free') ? 'apply' : (location.hash || '').slice(1);
+      const _q = location.search || ''; const _f = (/[?&]from=([A-Za-z0-9_-]{1,64})/.exec(_q) || [])[1] || ''; const _yt = /(^|_)(yt|long|short|shorts|profile|cmt|pin|desc)(_|$)/.test(_f) || /youtube\.com|youtu\.be/.test(document.referrer || ''); if (_yt && (['free', 'apply', 'consult', 'sms', 'join'].indexOf(h) >= 0 || /[?&]go=apply/.test(_q))) h = '';   // ★12/24 사장님: 유튜브 링크 = 홈 첫 화면 먼저
       if (h && h !== 'home') { history.replaceState({ p: 'home' }, '', location.pathname + location.search); history.pushState({ p: h }, '', '#' + h); this.openPage(h); }
       else history.replaceState({ p: 'home' }, '', location.pathname + location.search);
       window.addEventListener('popstate', (ev) => { let p = (ev.state && ev.state.p) || (location.hash || '').slice(1) || 'home'; if (p === 'free') p = 'apply'; this.openPage(p); });
