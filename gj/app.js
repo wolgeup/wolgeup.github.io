@@ -66,7 +66,7 @@ class Component extends DCLogic {
              riskAsof: asof, riskNA: (R && R.n_admin) || 0, riskNW: (R && R.n_warn) || 0, riskSrc: (R && R.src) || '' };
   }
   openPage(id) {
-    const ok = ['home', 'diag', 'risk', 'calc', 'apply', 'consult'];
+    const ok = ['home', 'diag', 'calc', 'apply', 'consult'];   // 12/24 사장님: 관리종목 위험 알림 뺌(#risk → 홈)
     if (ok.indexOf(id) < 0) id = 'home';
     if (id === 'risk' && !(this.RISK && (this.RISK.items || []).length)) id = 'home';
     const extra = (id === 'apply' || id === 'consult') ? this.flow(id) : {};

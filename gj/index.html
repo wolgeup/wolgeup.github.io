@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>금쪽 주식상담소</title>
-<meta name="description" content="내 종목 상담 신청 · 내 종목 셀프 진단 (재무·차트·수급 점수) · 관리종목 위험 알림">
+<meta name="description" content="내 종목 상담 신청 · 내 종목 셀프 진단 (재무·차트·수급 점수)">
 <meta property="og:title" content="금쪽 주식상담소">
 <meta property="og:description" content="종목상담 · 매매타점 공유 — 갖고 계신 종목, 혼자 고민하지 마세요.">
 <meta property="og:image" content="assets/banner.jpg?v=12241110">
@@ -31,7 +31,6 @@ input,select{font-family:inherit}
   <nav class="topnav" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
     <a href="#consult" onClick="{{ go_consult }}" style="color: #f5c242; text-decoration: none; font-weight: 700">내 종목 상담 신청</a>
     <a href="#diag" onClick="{{ go_diag }}" style="color: #ecdccd; text-decoration: none">셀프 진단</a>
-    <sc-if value="{{ hasRisk }}"><a href="#risk" onClick="{{ go_risk }}" style="color: #ecdccd; text-decoration: none">관리종목 위험 알림</a></sc-if>
     <a href="#calc" onClick="{{ go_calc }}" style="color: #ecdccd; text-decoration: none">계산기</a>
     <a href="#free" onClick="{{ go_apply }}" style="color: #ecdccd; text-decoration: none">무료방 신청</a>
     <a href="https://www.youtube.com/channel/UCDvXpq8mAuyBWEBeZCdtA9A" target="_blank" rel="noopener" style="color: #ecdccd; text-decoration: none">유튜브</a>
@@ -56,9 +55,6 @@ input,select{font-family:inherit}
   <div style="max-width: 760px; margin: 26px auto 0; display: grid; grid-template-columns: 1fr; gap: 14px">
     <a href="#consult" onClick="{{ go_consult }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 108px; padding: 10px 20px; border-radius: 14px; text-decoration: none; font-weight: 900; font-size: 28px; letter-spacing: -0.5px; background: linear-gradient(180deg,#ffe08a,#e0a420); color: #120a0f; border: 2px solid #ffe08a; box-shadow: 0 0 34px rgba(245,194,66,.5); text-align: center">💬 내 종목 상담 신청<span style="font-size: 15px; font-weight: 700; letter-spacing: 0">종목명 · 평단가 · 보유 상황만 남기면 끝</span><span style="font-size: 13px; font-weight: 700; letter-spacing: 0; opacity: .82">내 종목에 공시 · 이슈 뜨면 문자로 바로 알림</span></a>
     <a href="#diag" onClick="{{ go_diag }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 92px; padding: 10px 16px; border-radius: 14px; text-decoration: none; font-weight: 900; font-size: 23px; letter-spacing: -0.5px; background: #0c0608; color: #ffd970; border: 2px solid #b8862a; box-shadow: 0 6px 18px rgba(0,0,0,.45), inset 0 0 0 1px rgba(245,194,66,.15); text-align: center; word-break: keep-all">🔎 내 종목 셀프 진단<span style="font-size: 15px; font-weight: 700; color: #ecdccd; letter-spacing: 0">(재무·차트·수급 점수)</span></a>
-    <sc-if value="{{ hasRisk }}">
-    <a href="#risk" onClick="{{ go_risk }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 84px; padding: 0 16px; border-radius: 14px; text-decoration: none; font-weight: 900; font-size: 23px; letter-spacing: -0.5px; background: #0c0608; color: #ffd970; border: 2px solid #b8862a; box-shadow: 0 6px 18px rgba(0,0,0,.45), inset 0 0 0 1px rgba(245,194,66,.15); text-align: center">⚠️ 관리종목 위험 알림</a>
-    </sc-if>
   </div>
   <div style="max-width: 760px; margin: 18px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
     <a href="#calc" onClick="{{ go_calc }}" style="display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 56px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 16px; background: #0c0608; color: #ffd970; border: 1px solid #b8862a">🧮 물타기 계산기</a>
