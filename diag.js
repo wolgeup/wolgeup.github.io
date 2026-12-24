@@ -1,4 +1,5 @@
-/* 12/23 사장님: '종목 진단' — 종목명 넣으면 바로 결과(미리 만든 diag/*.json 만 읽음 · AI 호출 0)
+/* 12/24 사장님 시안: 육각형 점수판 + 항목 카드 + 자세히 보기 접기 (diag_score.py · 종목진단_점수기준.md)
+   12/23 사장님: '종목 진단' — 종목명 넣으면 바로 결과(미리 만든 diag/*.json 만 읽음 · AI 호출 0)
    · 화면 틀(dc_runtime)이 다시 그려도 입력칸·결과가 안 지워지게 이 상자는 한 번만 만들고 #diag-mount 자리로 옮겨 붙임
    · 아래 버튼 = 홈페이지 안 '종목 상담 신청' 흐름(종목명 미리 채움) */
 (function () {
@@ -98,16 +99,9 @@
     var up = sp[n - 1] >= sp[0];
     return '<svg viewBox="0 0 ' + W + ' ' + Hh + '" preserveAspectRatio="none" style="width: 100%; height: 60px; display: block"><polyline fill="none" stroke="' + (up ? '#ff6b6b' : '#6ea8ff') + '" stroke-width="2" points="' + pts + '"/></svg>';
   }
-  function render(d) {
+  function detail(d) {
     var F = d.fin || {}, V = d.val || {}, C = d.chart, h = [];
     var dd = d.asof ? d.asof.slice(5).replace('-', '/') : '';
-    h.push('<div style="' + CARD + '; border-color: #e8c15c">' +
-      '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px">' +
-      '<strong style="font-size: 24px; font-weight: 900; color: #f2f2f5">' + esc(d.n) + ' <span style="font-size: 14px; color: #8f9db8; font-weight: 400">' + d.c + ' · ' + esc(d.mk) + (d.ind ? ' · ' + esc(d.ind) : '') + '</span></strong>' +
-      (d.close ? '<span style="font-family: \'Space Grotesk\', sans-serif; font-size: 20px; font-weight: 700; color: #f2f2f5">' + esc(d.close) + ' <span style="font-size: 12px; color: #8f9db8; font-weight: 400">' + esc(dd) + ' 종가</span></span>' : '') +
-      '</div>' +
-      (d.risk && d.risk.length ? '<div style="display: flex; flex-wrap: wrap; gap: 6px">' + d.risk.map(function (x) { return '<span style="font-size: 13px; font-weight: 800; padding: 3px 9px; border-radius: 8px; border: 1px solid ' + (x.lvl === 'hi' ? '#ff5a5f; color: #ff8a8d' : '#f0a35c; color: #f5bd85') + '">⚠ ' + esc(x.t) + '</span>'; }).join('') + '</div>' : '') +
-      '</div>');
     // ① 재무·실적
     var t = F.tbl, tb = '';
     if (t && t.rows && t.rows.length) {
@@ -150,8 +144,65 @@
       '<h3 style="' + H3 + '">④ 수급</h3>' +
       '<p style="' + TXT + '; font-weight: 700; color: #f2f2f5">' + esc(d.flow[0]) + '</p>' +
       d.flow.slice(1).map(function (l) { return '<p style="' + TXT + '">· ' + esc(l) + '</p>'; }).join('') + '</div>');
+    return h.join('');
     h.push('<a href="#consult" id="diag-consult" style="display: flex; align-items: center; justify-content: center; text-align: center; min-height: 60px; padding: 10px 18px; border-radius: 14px; background: linear-gradient(180deg,#f5dc9c,#d9a93f); color: #081226; text-decoration: none; font-weight: 900; font-size: 18px; box-shadow: 0 0 24px rgba(232,193,92,.45); word-break: keep-all">더 자세한 매수·매도 타점은 종목 상담 신청</a>');
     h.push('<p style="margin: 0; font-size: 12px; line-height: 1.7; color: #8f9db8">기준: ' + esc(d.asof) + ' 정규장 종가 · 매일 장 마감 뒤 자동 갱신 · ' + esc(d.src || '') + '<br>공개된 숫자를 정리한 참고용 정보이며 매수·매도 추천이 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</p>');
+    out(h.join(''));
+    var a = BOX.querySelector('#diag-consult');
+    if (a) a.addEventListener('click', function (e) { e.preventDefault(); consult(d.n); });
+  }
+  var SC_HI = '#f0d48a', SC_MID = '#c8d2e4', SC_LO = '#ff8a8d';
+  function scol(s) { return s == null ? '#5d6b86' : s >= 70 ? SC_HI : s >= 40 ? SC_MID : SC_LO; }
+  function radar(S) {
+    var ax = S.ax, n = ax.length, W = 300, cx = 150, cy = 140, R = 96, o = [];
+    function pt(i, r) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; }
+    [0.25, 0.5, 0.75, 1].forEach(function (k) {
+      o.push('<polygon points="' + ax.map(function (_, i) { return pt(i, R * k).map(function (v) { return v.toFixed(1); }).join(','); }).join(' ') + '" fill="' + (k === 1 ? 'rgba(232,193,92,.04)' : 'none') + '" stroke="#2a4374" stroke-width="1"/>');
+    });
+    ax.forEach(function (_, i) { var p = pt(i, R); o.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#2a4374" stroke-width="1"/>'); });
+    var vp = ax.map(function (x, i) { var s = S.items[x[0]].s; return pt(i, R * Math.max(0.04, (s == null ? 0 : s) / 100)); });
+    o.push('<polygon points="' + vp.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="rgba(232,193,92,.28)" stroke="#e8c15c" stroke-width="2.5" stroke-linejoin="round"/>');
+    vp.forEach(function (p) { o.push('<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.5" fill="#e8c15c"/>'); });
+    ax.forEach(function (x, i) {
+      var p = pt(i, R + 26), s = S.items[x[0]].s, anc = Math.abs(p[0] - cx) < 8 ? 'middle' : (p[0] > cx ? 'start' : 'end');
+      var dx = anc === 'start' ? -10 : anc === 'end' ? 10 : 0;
+      o.push('<text x="' + (p[0] + dx).toFixed(1) + '" y="' + (p[1] - 2).toFixed(1) + '" text-anchor="' + anc + '" font-size="13" font-weight="700" fill="#c8d2e4">' + esc(x[1]) + '</text>' +
+        '<text x="' + (p[0] + dx).toFixed(1) + '" y="' + (p[1] + 14).toFixed(1) + '" text-anchor="' + anc + '" font-size="14" font-weight="800" fill="' + scol(s) + '" font-family="Space Grotesk, sans-serif">' + (s == null ? '-' : s) + '</text>');
+    });
+    return '<svg viewBox="0 0 ' + W + ' 290" style="width: 100%; max-width: 340px; height: auto; display: block; margin: 0 auto; overflow: visible" role="img" aria-label="6개 항목 점수 그래프">' + o.join('') + '</svg>';
+  }
+  function stars(k) { var s = ''; for (var i = 0; i < 5; i++) s += i < k ? '★' : '☆'; return s; }
+  function render(d) {
+    var S = d.score, h = [];
+    var dd = d.asof ? d.asof.slice(5).replace('-', '/') : '';
+    var top = '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px">' +
+      '<strong style="font-size: 24px; font-weight: 900; color: #f2f2f5">' + esc(d.n) + ' <span style="font-size: 13px; color: #8f9db8; font-weight: 400">' + d.c + ' · ' + esc(d.mk) + (d.ind ? ' · ' + esc(d.ind) : '') + '</span></strong>' +
+      (d.close ? '<span style="font-family: \'Space Grotesk\', sans-serif; font-size: 19px; font-weight: 700; color: #f2f2f5">' + esc(d.close) + ' <span style="font-size: 12px; color: #8f9db8; font-weight: 400">' + esc(dd) + ' 종가</span></span>' : '') + '</div>' +
+      (d.risk && d.risk.length ? '<div style="display: flex; flex-wrap: wrap; gap: 6px">' + d.risk.map(function (x) { return '<span style="font-size: 13px; font-weight: 800; padding: 3px 9px; border-radius: 8px; border: 1px solid ' + (x.lvl === 'hi' ? '#ff5a5f; color: #ff8a8d' : '#f0a35c; color: #f5bd85') + '">⚠ ' + esc(x.t) + '</span>'; }).join('') + '</div>' : '');
+    if (S && S.total != null) {
+      top += '<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 4px">' + radar(S) +
+        '<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; justify-content: center">' +
+        '<span style="font-size: 13px; color: #8f9db8; font-weight: 700">종합</span>' +
+        '<span style="font-family: \'Space Grotesk\', sans-serif; font-size: 40px; font-weight: 800; line-height: 1; color: ' + scol(S.total) + '">' + S.total + '<span style="font-size: 16px; color: #8f9db8; font-weight: 600"> / 100</span></span>' +
+        '<span style="font-size: 22px; letter-spacing: 2px; color: #e8c15c">' + stars(S.stars) + '</span></div>' +
+        '<p style="margin: 0; text-align: center; font-size: 17px; line-height: 1.5; font-weight: 800; color: #f2f2f5; word-break: keep-all">' + esc(S.sum) + '</p></div>';
+    }
+    h.push('<div style="' + CARD + '; border-color: #e8c15c; gap: 12px">' + top + '</div>');
+    if (S && S.items) {
+      h.push('<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px">' + S.ax.map(function (x) {
+        var it = S.items[x[0]], s = it.s;
+        return '<div style="background: #0d1b38; border: 1px solid #1f3460; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0">' +
+          '<div style="display: flex; justify-content: space-between; align-items: center; gap: 6px"><span style="font-size: 14px; font-weight: 800; color: #f2f2f5; white-space: nowrap">' + x[2] + ' ' + esc(x[1]) + '</span>' +
+          '<span style="font-family: \'Space Grotesk\', sans-serif; font-size: 20px; font-weight: 800; color: ' + scol(s) + '">' + (s == null ? '-' : s) + '</span></div>' +
+          '<div style="height: 5px; border-radius: 999px; background: #1a2d52; overflow: hidden"><span style="display: block; height: 100%; width: ' + (s || 0) + '%; background: ' + scol(s) + '"></span></div>' +
+          '<p style="margin: 0; font-size: 12.5px; line-height: 1.5; color: #a9b6cf; word-break: keep-all; overflow-wrap: anywhere">' + esc(s == null ? '자료 없음' : it.why) + '</p></div>';
+      }).join('') + '</div>');
+    }
+    h.push('<details id="diag-more" style="background: #0b1830; border: 1px solid #243a66; border-radius: 14px; padding: 0 14px">' +
+      '<summary style="cursor: pointer; list-style: none; min-height: 50px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 800; color: #e8c15c">자세히 보기 (재무표·PER·PBR·차트·공시·수급)<span aria-hidden="true">▾</span></summary>' +
+      '<div style="display: flex; flex-direction: column; gap: 12px; padding-bottom: 14px">' + detail(d) + '</div></details>');
+    h.push('<a href="#consult" id="diag-consult" style="display: flex; align-items: center; justify-content: center; text-align: center; min-height: 60px; padding: 10px 18px; border-radius: 14px; background: linear-gradient(180deg,#f5dc9c,#d9a93f); color: #081226; text-decoration: none; font-weight: 900; font-size: 18px; box-shadow: 0 0 24px rgba(232,193,92,.45); word-break: keep-all">더 자세한 매수·매도 타점은 종목 상담 신청</a>');
+    h.push('<p style="margin: 0; font-size: 12px; line-height: 1.7; color: #8f9db8">기준: ' + esc(d.asof) + ' 정규장 종가 · 매일 장 마감 뒤 자동 갱신 · ' + esc(d.src || '') + '<br>점수는 공개된 숫자를 정해진 기준으로 계산한 참고용이며 매수·매도 추천이 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</p>');
     out(h.join(''));
     var a = BOX.querySelector('#diag-consult');
     if (a) a.addEventListener('click', function (e) { e.preventDefault(); consult(d.n); });
