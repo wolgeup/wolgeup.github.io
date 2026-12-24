@@ -67,7 +67,22 @@
       c.addEventListener('click', function () { choose({ c: x[0], n: x[1] }); });
       chips.appendChild(c);
     });
+    setTimeout(function () { try { example(); } catch (_) {} }, 0);   // ★12/24 사장님: 셀프 진단 첫 화면 = 삼성전자 예시 결과 바로(매일 자동 갱신 자료)
     return b;
+  }
+  function example() {
+    if (!BOX || CUR) return;
+    var v = (IDX && IDX.v) || Math.floor(Date.now() / 600000);
+    fetch(DIAG_BASE + 's/005930.json?v=' + v, { cache: 'no-store' }).then(function (x) { if (!x.ok) throw 0; return x.json(); })
+      .then(function (d) {
+        if (CUR) return;                                   // 그 사이 손님이 다른 종목 고르면 덮지 않음
+        CUR = d; render(d);
+        var o = BOX.querySelector('#diag-out'), dd = d.asof ? (+d.asof.slice(5, 7)) + '/' + (+d.asof.slice(8, 10)) : '';
+        var tag = document.createElement('div');
+        tag.style.cssText = 'align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #1b2f57; border: 1px solid #3a5490; color: #e8c15c; font-size: 14px; font-weight: 800';
+        tag.textContent = '예시: 삼성전자' + (dd ? ' (' + dd + ' 종가 기준)' : '') + ' · 위에서 내 종목을 찾아보세요';
+        o.insertBefore(tag, o.firstChild);
+      }).catch(function () {});
   }
   function drawSug() {
     var s = BOX && BOX.querySelector('#diag-sug'); if (!s) return;
