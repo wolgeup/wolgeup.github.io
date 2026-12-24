@@ -121,12 +121,12 @@ class Component extends DCLogic {
     const ok = avg > 0 && q > 0;
     const set = (k, px) => { if (!ok || !(px > 0)) { out[k + '_r'] = '—'; out[k + '_w'] = '—'; out[k + '_rc'] = '#f7efe6'; return; } const [r, w] = pl(avg, q, px); out[k + '_r'] = pct(r); out[k + '_w'] = won(w); out[k + '_rc'] = col(r); };
     set('k', cur); set('t', tgt); set('s', stop);
-    out.k_be = ok && cur > 0 ? (cur >= avg ? '이미 본전 위' : pct((avg / cur - 1) * 100) + ' 오르면 본전') : '—';
+    out.k_be = ok && cur > 0 ? (cur > avg ? '이미 평단 위' : cur === avg ? '평단과 같음' : pct((avg / cur - 1) * 100) + ' 오르면 본전') : '—';
     out.t_up = cur > 0 && tgt > 0 ? pct((tgt / cur - 1) * 100) : '—';
     out.s_dn = cur > 0 && stop > 0 ? pct((stop / cur - 1) * 100) : '—';
     const mq = q + aq, mamt = avg * q + add * aq, mavg = mq ? mamt / mq : 0;
     out.m_avg = ok && aq > 0 && add > 0 ? wonP(mavg) : '—'; out.m_q = ok && aq > 0 ? mq.toLocaleString('ko-KR') + '주' : '—'; out.m_amt = ok && aq > 0 && add > 0 ? wonP(mamt) : '—';
-    if (ok && aq > 0 && add > 0 && cur > 0) { const [r] = pl(mavg, mq, cur); out.m_r = pct(r); out.m_rc = col(r); out.m_be = cur >= mavg ? '이미 본전 위' : pct((mavg / cur - 1) * 100) + ' 오르면 본전'; }
+    if (ok && aq > 0 && add > 0 && cur > 0) { const [r] = pl(mavg, mq, cur); out.m_r = pct(r); out.m_rc = col(r); out.m_be = cur > mavg ? '이미 새 평단 위' : Math.abs(cur - mavg) < 0.5 ? '새 평단과 같음' : pct((mavg / cur - 1) * 100) + ' 오르면 본전'; }
     else { out.m_r = '—'; out.m_rc = '#f7efe6'; out.m_be = '—'; }
     return out;
   }
