@@ -144,6 +144,7 @@
       d.flow.slice(1).map(function (l) { return '<p style="' + TXT + '">· ' + esc(l) + '</p>'; }).join('') + '</div>');
     return h.join('');
     h.push('<a href="#consult" id="diag-consult" style="display: flex; align-items: center; justify-content: center; text-align: center; min-height: 60px; padding: 10px 18px; border-radius: 14px; background: linear-gradient(180deg,#ffe08a,#e0a420); color: #120a0f; text-decoration: none; font-weight: 900; font-size: 18px; box-shadow: 0 0 24px rgba(245,194,66,.45); word-break: keep-all">더 자세한 매수·매도 타점은 종목 상담 신청</a>');
+    h.push('<div style="text-align: center; font-size: 13px; color: #cdb8a8; margin-top: -4px">내 종목에 공시 · 이슈 뜨면 문자로 바로 알림</div>');   // 12/24 사장님: 금쪽만
     h.push('<p style="margin: 0; font-size: 12px; line-height: 1.7; color: #a8907f">기준: ' + esc(d.asof) + ' 정규장 종가 · 매일 장 마감 뒤 자동 갱신 · ' + esc(d.src || '') + '<br>공개된 숫자를 정리한 참고용 정보이며 매수·매도 추천이 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</p>');
     out(h.join(''));
     var a = BOX.querySelector('#diag-consult');
@@ -200,6 +201,7 @@
       '<summary style="cursor: pointer; list-style: none; min-height: 50px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 800; color: #f5c242">자세히 보기 (재무표·PER·PBR·차트·공시·수급)<span aria-hidden="true">▾</span></summary>' +
       '<div style="display: flex; flex-direction: column; gap: 12px; padding-bottom: 14px">' + detail(d) + '</div></details>');
     h.push('<a href="#consult" id="diag-consult" style="display: flex; align-items: center; justify-content: center; text-align: center; min-height: 60px; padding: 10px 18px; border-radius: 14px; background: linear-gradient(180deg,#ffe08a,#e0a420); color: #120a0f; text-decoration: none; font-weight: 900; font-size: 18px; box-shadow: 0 0 24px rgba(245,194,66,.45); word-break: keep-all">더 자세한 매수·매도 타점은 종목 상담 신청</a>');
+    h.push('<div style="text-align: center; font-size: 13px; color: #cdb8a8; margin-top: -4px">내 종목에 공시 · 이슈 뜨면 문자로 바로 알림</div>');   // 12/24 사장님: 금쪽만
     h.push('<p style="margin: 0; font-size: 12px; line-height: 1.7; color: #a8907f">기준: ' + esc(d.asof) + ' 정규장 종가 · 매일 장 마감 뒤 자동 갱신 · ' + esc(d.src || '') + '<br>점수는 공개된 숫자를 정해진 기준으로 계산한 참고용이며 매수·매도 추천이 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</p>');
     out(h.join(''));
     var a = BOX.querySelector('#diag-consult');
