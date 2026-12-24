@@ -209,6 +209,8 @@ class Component extends DCLogic {
     const MENU_I = '🚀 매일 10% 이상 급등주 받아보기', MENU_C = '💬 종목 상담 신청(종목진단/매수매도 타점 공유)';
     const ASK_HOLD = this.ASK_HOLD();
     const GUARD = '\n\n정보만 빼 가는 타 업체 계정이 많아서, 번호 확인된 분만 입장하실 수 있어요.\n※ 방 안 정보의 무단 유출은 금지돼요.';
+    // ★12/24 사장님: 종목 상담 흐름엔 무료방 말(입장·방) X → 상담용 안내
+    const GUARD_C = '\n\n정보만 빼 가는 타 업체 계정이 많아서, 번호가 확인된 분께만 상담 문자를 보내드려요.\n' + (this.state.hold ? '입력하신 종목(' + this.state.hold + ')을 확인해서 연락드릴게요.' : '상담받고 싶은 종목은 문자로 편하게 알려 주세요.');
     const mode = this.state.mode;
     const home = { label: '🏠 처음으로', pick: () => this.setState(this.flow(this.state.page)) };
     let choices = [];
@@ -224,7 +226,7 @@ class Component extends DCLogic {
       { label: '✏️ 다시 입력', pick: () => this.push([me('✏️ 다시 입력'), bot(ASK_HOLD)], 'holding') }
     ];
     if (mode === 'consent') choices = [
-      { label: '✅ 네, 안내받을게요', pick: () => this.push([me('✅ 네, 안내받을게요'), bot((this.state.menu === 'consult' ? '💬 상담 문자 받으실 휴대폰 번호를 입력해 주세요.' : '급등주 받으실 휴대폰 번호를 입력해 주세요.') + '\n(예: 010-1234-5678)' + GUARD)], 'phone') },
+      { label: '✅ 네, 안내받을게요', pick: () => this.push([me('✅ 네, 안내받을게요'), bot((this.state.menu === 'consult' ? '💬 상담 문자 받으실 휴대폰 번호를 입력해 주세요.' : '급등주 받으실 휴대폰 번호를 입력해 주세요.') + '\n(예: 010-1234-5678)' + (this.state.menu === 'consult' ? GUARD_C : GUARD))], 'phone') },
       { label: '다음에 할게요', pick: () => this.push([me('다음에 할게요'), bot('괜찮아요! 편하실 때 언제든 다시 신청하실 수 있어요.')], 'end') }
     ];
     if (mode === 'end') choices = [home];
@@ -262,7 +264,8 @@ class Component extends DCLogic {
           const lead = { menu: st.menu === 'consult' ? 'consult' : 'interest', styles: sel.style || [], sectors: (sel.sec || []).concat(st.secOther ? ['기타: ' + st.secOther] : []), hold: st.hold || '', phone: d };
           this.push([me(v)], 'wait');
           window.WG_SUBMIT(lead).then(() => {
-            this.push([bot('📱 번호를 받았어요.'), bot('✅ 신청 완료됐어요!'), bot('⚠️ 구독자 전용 정보예요. 방 안의 정보를 외부에 무단으로 유출·재배포하는 것을 금지하며, 무단 유출 시 법적 책임을 물을 수 있습니다.')], 'end');
+            if (lead.menu === 'consult') this.push([bot('📱 번호를 받았어요.'), bot('✅ 상담 신청 완료됐어요!\n' + (lead.hold ? '입력하신 종목(' + lead.hold + ')을 확인해서 상담 문자 보내드릴게요.' : '확인 뒤 상담 문자 보내드릴게요.')), bot('⚠️ 상담으로 받으신 정보를 외부에 무단으로 유출·재배포하는 것을 금지하며, 무단 유출 시 법적 책임을 물을 수 있습니다.')], 'end');
+            else this.push([bot('📱 번호를 받았어요.'), bot('✅ 신청 완료됐어요!'), bot('⚠️ 구독자 전용 정보예요. 방 안의 정보를 외부에 무단으로 유출·재배포하는 것을 금지하며, 무단 유출 시 법적 책임을 물을 수 있습니다.')], 'end');
           }).catch((err) => {
             this.push([bot((err && err.wgMsg) || '잠시 연결이 원활하지 않아요. 번호를 한 번 더 보내주세요.\n(계속 안 되면 아래 문자로 신청해 주세요)')], 'phone');
           });
