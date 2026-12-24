@@ -3,7 +3,7 @@
 class Component extends DCLogic {
   get DATA() { return window.WG_DATA || {}; }
   get RISK() { return window.GJ_RISK || null; }
-  constructor(p){ super(p); this.state = { page: 'home', sel: { style: [], sec: [] }, draft: '', msgs: null, mode: 'menu', menu: '', hold: '', avg: '', situ: '', c: { buy:'10000', sell:'10500', qty:'100', fee:'0.015', a1:'12000', aq1:'50', a2:'9000', aq2:'50' } }; }
+  constructor(p){ super(p); this.state = { page: 'home', sel: { style: [], sec: [] }, draft: '', msgs: null, mode: 'menu', menu: '', hold: '', avg: '', situ: '', c: { avg:'50000', qty:'100', cur:'47000', tgt:'55000', add:'45000', aq:'100', stop:'44000' } }; }
   flow(kind) {
     const bot = (t) => ({ who: 'bot', text: t });
     if (kind === 'consult') return { msgs: [bot('💬 내 종목 상담 신청이에요.\n종목진단과 매수·매도 타점을 알려 드려요.'), bot(this.ASK_HOLD())], mode: 'holding', menu: 'consult', hold: '', avg: '', situ: '', draft: '', sel: { style: [], sec: [] } };
@@ -85,7 +85,7 @@ class Component extends DCLogic {
   }
   navVals() {
     if (!this._hooked) { try { setTimeout(() => this.hookHistory(), 0); } catch (_) {} }
-    const NAMES = { diag: '내 종목 셀프 진단', risk: '관리종목 위험 알림', calc: '수익률·물타기 계산기', apply: '무료방 신청', consult: '내 종목 상담 신청' };
+    const NAMES = { diag: '내 종목 셀프 진단', risk: '관리종목 위험 알림', calc: '상황별 수익률 계산기', apply: '무료방 신청', consult: '내 종목 상담 신청' };
     const page = this.state.page;
     const go = (id) => (e) => {
       if (e && e.preventDefault) e.preventDefault();
@@ -107,19 +107,27 @@ class Component extends DCLogic {
     return out;
   }
   calcVals() {
+    // ★12/24 사장님: 상황별 수익률 계산기 — ① 지금 ② 목표가 ③ 물타기 ④ 손절가 (수수료 0.015% 사고팔 때 · 매도 세금 0.20%)
     const c = this.state.c, n = (k) => parseFloat(c[k]) || 0;
-    const won = (x) => (x < 0 ? '-' : '') + Math.round(Math.abs(x)).toLocaleString('ko-KR') + '원';
+    const won = (x) => (x > 0 ? '+' : x < 0 ? '-' : '') + Math.round(Math.abs(x)).toLocaleString('ko-KR') + '원';
+    const wonP = (x) => Math.round(x).toLocaleString('ko-KR') + '원';
     const pct = (x) => (x > 0 ? '+' : '') + x.toFixed(2) + '%';
+    const col = (x) => x > 0 ? '#ff6b6b' : x < 0 ? '#6ea8ff' : '#f7efe6';
+    const FEE = 0.00015, TAX = 0.002;
     const out = {};
     Object.keys(c).forEach((k) => { out['v_' + k] = c[k]; out['on_' + k] = (e) => this.setState({ c: Object.assign({}, this.state.c, { [k]: e.target.value }) }); });
-    const buyAmt = n('buy') * n('qty'), sellAmt = n('sell') * n('qty');
-    const cost = (buyAmt + sellAmt) * n('fee') / 100 + sellAmt * 0.002;
-    const profit = sellAmt - buyAmt - cost;
-    const r = buyAmt ? profit / buyAmt * 100 : 0;
-    out.r1 = buyAmt ? pct(r) : '—'; out.r1_c = r >= 0 ? '#ff6b6b' : '#6ea8ff';
-    out.r1won = buyAmt ? won(profit) : '—'; out.r1cost = buyAmt ? won(cost) : '—';
-    const tq = n('aq1') + n('aq2'), tw = n('a1') * n('aq1') + n('a2') * n('aq2');
-    out.r2 = tq ? won(tw / tq) : '—'; out.r2q = tq ? tq.toLocaleString('ko-KR') + '주' : '—'; out.r2won = tq ? won(tw) : '—';
+    const pl = (avg, q, px) => { const b = avg * q, s = px * q; const p = s - b - b * FEE - s * (FEE + TAX); return [b ? p / (b + b * FEE) * 100 : 0, p]; };
+    const avg = n('avg'), q = n('qty'), cur = n('cur'), tgt = n('tgt'), add = n('add'), aq = n('aq'), stop = n('stop');
+    const ok = avg > 0 && q > 0;
+    const set = (k, px) => { if (!ok || !(px > 0)) { out[k + '_r'] = '—'; out[k + '_w'] = '—'; out[k + '_rc'] = '#f7efe6'; return; } const [r, w] = pl(avg, q, px); out[k + '_r'] = pct(r); out[k + '_w'] = won(w); out[k + '_rc'] = col(r); };
+    set('k', cur); set('t', tgt); set('s', stop);
+    out.k_be = ok && cur > 0 ? (cur >= avg ? '이미 본전 위' : pct((avg / cur - 1) * 100) + ' 오르면 본전') : '—';
+    out.t_up = cur > 0 && tgt > 0 ? pct((tgt / cur - 1) * 100) : '—';
+    out.s_dn = cur > 0 && stop > 0 ? pct((stop / cur - 1) * 100) : '—';
+    const mq = q + aq, mamt = avg * q + add * aq, mavg = mq ? mamt / mq : 0;
+    out.m_avg = ok && aq > 0 && add > 0 ? wonP(mavg) : '—'; out.m_q = ok && aq > 0 ? mq.toLocaleString('ko-KR') + '주' : '—'; out.m_amt = ok && aq > 0 && add > 0 ? wonP(mamt) : '—';
+    if (ok && aq > 0 && add > 0 && cur > 0) { const [r] = pl(mavg, mq, cur); out.m_r = pct(r); out.m_rc = col(r); out.m_be = cur >= mavg ? '이미 본전 위' : pct((mavg / cur - 1) * 100) + ' 오르면 본전'; }
+    else { out.m_r = '—'; out.m_rc = '#f7efe6'; out.m_be = '—'; }
     return out;
   }
   start() {
