@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>급등코인 노트</title>
+<meta name="description" content="급등코인 노트 · 급등코인 무료로 받아보기 · 셀프 코인진단 · 코인 일정 · 수익 인증">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#040605;--card:#0c120d;--card2:#09100a;--line:#1c3a22;--acc:#3dff72;--acc2:#16b844;--accL:#d6ffe0;--txt:#eefbf0;--sub:#97ae9c;--btn:#04140a;--glow:rgba(61,255,114,.28);--hl:rgba(245,200,66,.16);--inp:#060a07;--inpl:#245a30;--gold:#f5c842 }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Noto Sans KR',sans-serif;line-height:1.55;
+  background-image:radial-gradient(ellipse 80% 40% at 50% 0%,var(--hl),transparent 70%),linear-gradient(135deg,transparent 0 46%,rgba(255,255,255,.025) 46% 48%,transparent 48% 100%)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 40px}
+.acc{background:linear-gradient(180deg,var(--accL) 0%,var(--acc) 45%,var(--acc2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{display:flex;align-items:center;gap:12px;padding:18px 0 10px;border-bottom:1px solid var(--line)}
+header img{width:52px;height:52px;border-radius:50%;border:2px solid var(--acc);box-shadow:0 0 18px var(--glow)}
+header .nm{font-weight:900;font-size:20px}
+header .tg{font-size:12px;color:var(--sub);letter-spacing:.04em}
+/* 첫 화면 위: 김치프리미엄 · 공포탐욕 */
+.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0 4px}
+.mk:empty{display:none}
+.mk .w{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.mk .w .l{font-size:12.5px;color:var(--sub);font-weight:700;letter-spacing:.02em}
+.mk .w .v{font-size:28px;font-weight:900;line-height:1.15}
+.mk .w .s{font-size:12px;color:var(--sub);word-break:keep-all}
+.gauge{position:relative;height:8px;border-radius:8px;margin:6px 0 2px;background:linear-gradient(90deg,#3b82f6 0%,#60a5fa 25%,#a3a3a3 50%,#f59e0b 75%,#ef4444 100%)}
+.gauge i{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:#fff;box-shadow:0 0 6px #000;transform:translateX(-2px)}
+.tabs{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:4px;border-radius:10px;border:1px solid var(--line);color:var(--sub);text-decoration:none;font-size:13.5px;font-weight:700;line-height:1.25;word-break:keep-all}
+.tabs a.on{border-color:var(--acc);color:var(--btn);background:linear-gradient(180deg,var(--accL) 0%,var(--acc) 45%,var(--acc2) 100%)}
+.pg[hidden]{display:none}
+.sec-h{padding:24px 0 14px;display:flex;flex-direction:column;gap:6px}
+.sec-h .k{font-family:'Cinzel',serif;font-weight:900;font-size:12px;letter-spacing:.3em;color:var(--acc2)}
+.sec-h h2{font-size:26px;font-weight:900;line-height:1.3;word-break:keep-all}
+.sec-h p{color:var(--sub);font-size:14.5px;word-break:keep-all}
+.narrow{max-width:524px;margin:0 auto}
+.hero{text-align:center;padding:22px 0 6px}
+.badge{display:inline-block;font-family:'Cinzel',serif;font-weight:900;font-size:13px;letter-spacing:.3em;padding:6px 14px;border:1px solid var(--acc2);border-radius:30px;color:var(--acc)}
+.hero h1{font-size:32px;font-weight:900;line-height:1.3;margin:14px 0 10px;word-break:keep-all}
+.hero p{color:var(--sub);font-size:15px;word-break:keep-all}
+.hero .lg{display:block;width:150px;height:150px;margin:18px auto 4px;border-radius:50%;border:2px solid var(--acc2);box-shadow:0 0 40px var(--glow)}
+.pts{list-style:none;margin:20px 0;display:grid;gap:10px}
+.pts li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 48px;position:relative;font-size:15px;word-break:keep-all}
+.pts li b{color:var(--acc)}
+.pts li:before{content:"★";position:absolute;left:17px;top:13px;color:var(--acc);font-size:17px}
+.form{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--acc2);border-radius:16px;padding:22px 18px;margin-top:8px;box-shadow:0 0 0 4px var(--glow)}
+.form h2{font-size:21px;font-weight:900;text-align:center;margin-bottom:16px}
+label{display:block;font-size:13px;color:var(--sub);margin:12px 0 6px}
+input[type=text],input[type=tel],input[type=search]{width:100%;font:inherit;font-size:17px;color:var(--txt);background:var(--inp);border:1px solid var(--inpl);border-radius:10px;padding:13px 14px;outline:none}
+input:focus{border-color:var(--acc)}
+.agree{margin-top:16px;background:var(--inp);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--sub);white-space:pre-line}
+.consent{margin-top:16px;font-size:12.5px;word-break:keep-all;letter-spacing:-.02em;color:var(--txt);text-align:center}
+.agree .agt{max-height:4.6em;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.agree.open .agt{max-height:none;-webkit-mask-image:none;mask-image:none}
+.agree .more{border:0;cursor:pointer;font-family:inherit;margin:6px 0 0;padding:2px 0;background:none;color:var(--acc);font-size:13px;font-weight:700}
+.big{width:100%;margin-top:18px;font:inherit;font-weight:900;font-size:19px;color:var(--btn);border:0;border-radius:12px;padding:16px;cursor:pointer;
+  background:linear-gradient(180deg,var(--accL) 0%,var(--acc) 40%,var(--acc2) 100%);box-shadow:0 6px 24px var(--glow)}
+.big:disabled{opacity:.5}
+.msg{text-align:center;font-size:14px;margin-top:12px;min-height:20px;color:var(--acc)}
+.done{display:none;text-align:center;padding:26px 6px}
+.done h2{font-size:24px;margin-bottom:8px}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--sub);opacity:.8;text-align:center;word-break:keep-all}
+.cbtn{min-height:40px;padding:0 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;background:transparent;color:var(--txt);border:1px solid var(--inpl)}
+.cbtn.on{background:var(--acc);color:var(--btn);border-color:var(--acc)}
+.cal-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-bar .nav{display:flex;gap:6px;align-items:center}
+.cal-bar .nav button{min-width:40px;height:40px;border-radius:10px;border:1px solid var(--inpl);background:transparent;color:var(--txt);font-size:18px;cursor:pointer}
+.cal-bar strong{font-size:16px;min-width:120px;text-align:center}
+.cal-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cal-week{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.cal-day{border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;cursor:pointer;min-width:0;background:var(--card);border:1px solid var(--line)}
+.cal-day.today{border-color:var(--acc)}
+.cal-it{display:flex;flex-direction:column;gap:1px;border-top:1px solid var(--line);padding-top:6px}
+.cal-it .tg,.cal-detail .tg{font-size:11px;font-weight:700}
+.cal-it .tx{font-size:14px;line-height:1.45;color:var(--txt);word-break:keep-all;overflow-wrap:anywhere}
+.cal-month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-month .hd{text-align:center;font-size:12px;font-weight:700;padding:4px 0}
+.cal-cell{min-height:58px;border-radius:8px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-width:0;text-align:center;background:var(--card);border:1px solid var(--line)}
+.cal-cell.today{border-color:var(--acc2)}.cal-cell.sel{border-color:var(--acc)}
+.cal-cell .sh{font-size:10px;line-height:1.2;color:var(--sub);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-all;width:100%;max-height:24px}
+.cal-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--sub);margin-top:8px}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.cal-detail{margin-top:12px;background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.note{margin-top:12px;font-size:12px;color:var(--sub);opacity:.85;line-height:1.6;word-break:keep-all}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 14px}
+.stats .card{padding:14px 10px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.stats span{font-size:12.5px;color:var(--sub)}
+.stats strong{font-size:22px;font-weight:900;color:#ff6b6b}
+.stats .card:first-child{border-color:var(--acc2)}.stats .card:first-child strong{color:var(--acc)}
+.pday{background:var(--card2);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.pday .h{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.pday .h span{font-size:13.5px;color:var(--acc);font-weight:700}
+.pday .r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 16px;border-top:1px solid var(--line)}
+.pday .r b{flex:1 1 150px;font-size:16px}.pday .r i{flex:1 1 170px;font-style:normal;font-size:13px;color:var(--sub)}
+.pday .r em{flex:none;min-width:84px;text-align:right;font-style:normal;font-size:19px;font-weight:900;color:#ff6b6b}
+.empty{border:1px dashed var(--inpl);border-radius:14px;padding:28px 16px;text-align:center;color:var(--sub);font-size:14px;background:var(--card2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="logo.png" alt="급등코인 노트"><div><div class="nm">급등코인 노트</div><div class="tg">YouTube 채널 공식 페이지</div></div></header>
+  <div class="mk" id="mk"></div>
+  <nav class="tabs" id="tabs">
+    <a href="#free" data-p="free" class="on">급등코인<br>무료로 받아보기</a>
+    <a href="#diag" data-p="diag">셀프<br>코인진단</a>
+    <a href="#cal" data-p="cal">코인 일정</a>
+    <a href="#proof" data-p="proof">수익 인증</a>
+  </nav>
+
+  <div class="pg narrow" id="pg-free">
+    <section class="hero">
+      <span class="badge">FREE SIGNAL</span>
+      <h1><span class="acc">급등코인</span><br>무료로 받아보기</h1>
+      <p>급등코인 노트 영상에서 다룬 코인,<br>급등 소식을 무료로 먼저 받아보세요.</p>
+      <img class="lg" src="logo.png" alt="급등코인 노트">
+    </section>
+    <ul class="pts">
+      <li><b>급등 초입</b> — 거래량이 붙기 시작한 코인 정리</li>
+      <li><b>움직인 이유</b> — 신규 거래지원·호재 한눈에</li>
+      <li><b>일정 체크</b> — 토큰 언락·미국 금리·물가 발표</li>
+    </ul>
+    <div class="form" id="f2">
+      <div id="box2">
+        <h2 class="acc">급등코인 무료로 받아보기</h2>
+        <label for="ph2">연락받으실 번호</label><input id="ph2" type="tel" maxlength="13" placeholder="휴대폰 번호 (숫자만)" inputmode="numeric" autocomplete="tel">
+        <div class="consent">신청하시면 아래 개인정보 수집·이용에 동의한 것으로 간주합니다.</div>
+        <button id="go2" class="big">급등코인 무료로 받아보기</button>
+        <div class="msg" id="msg2"></div>
+        <div class="agree" id="agree2"><div class="agt">개인정보 수집·이용 안내
+· 수집 항목: 휴대폰 번호
+· 이용 목적: 무료 급등코인 안내 연락
+· 보관 기간: 안내 종료 또는 삭제 요청 시까지
+· 동의하지 않으실 수 있으며, 이 경우 신청이 어렵습니다.
+· 제공 정보는 투자 참고용이며, 최종 판단과 책임은 본인에게 있습니다. (스카이언더원)</div><button type="button" class="more" id="more2">더보기 ▾</button></div>
+      </div>
+      <div class="done" id="done2"><h2 class="acc">신청 완료</h2><p>확인 후 순서대로 연락드릴게요.<br>무분별한 스팸 연락은 하지 않습니다.</p></div>
+    </div>
+  </div>
+
+  <section class="pg" id="pg-diag" hidden>
+    <div class="sec-h"><span class="k">DIAGNOSIS</span><h2 class="acc">셀프 코인진단</h2>
+      <p>코인 이름이나 영문 약자(예: BTC)만 넣으면 추세·거래량·RSI 세 가지로 100점 만점 점수를 보여 드려요. 원화마켓 거래대금 상위 100개 코인을 계산해 둬요.</p></div>
+    <div id="diag-mount" style="display:flex;flex-direction:column;gap:14px;min-width:0"></div>
+  </section>
+
+  <section class="pg" id="pg-cal" hidden>
+    <div class="sec-h"><span class="k">CALENDAR</span><h2 class="acc">코인 일정</h2>
+      <p>날짜를 누르면 그날 일정 자세히 · 🔥 = 꼭 볼 일정 · 시각은 한국시각</p></div>
+    <div id="cal-mount"><div class="empty">일정 불러오는 중…</div></div>
+    <p class="note" id="cal-src"></p>
+  </section>
+
+  <section class="pg" id="pg-proof" hidden>
+    <div class="sec-h"><span class="k">PROOF</span><h2 class="acc">수익 인증</h2>
+      <p>코인방에서 알려 드린 코인 중 목표 수익에 닿은 것만 날짜별로 정리했어요. (최근 7일)</p></div>
+    <div id="proof-mount"><div class="empty">불러오는 중…</div></div>
+    <p class="note">수익률은 알림 메시지에 적힌 가격 대비 이후 24시간 안 최고가(하락 예상은 최저가) 기준이에요. 과거 수익이 미래 수익을 보장하지 않으며, 투자 판단과 책임은 본인에게 있습니다.</p>
+    <button type="button" class="big" onclick="COIN_GO('free')">급등코인 무료로 받아보기</button>
+  </section>
+
+  <footer>급등코인 노트 · 제공 정보는 투자 참고용이며 투자 판단과 책임은 본인에게 있습니다.<br>입력하신 정보는 동의하신 범위 안에서만 사용되며, 언제든 삭제를 요청하실 수 있습니다.</footer>
+</div>
+<script>
+(function(){
+  var CH = 'cg', FORM = '', F = {}, t0 = Date.now();
+  try { var m = /[?&]from=([A-Za-z0-9_-]{1,64})/.exec(location.search); if (m) sessionStorage.setItem('coin_from', m[1]); } catch (e) {}
+  try { var mv = /[?&]v=([A-Za-z0-9_-]{6,20})/.exec(location.search); if (mv) sessionStorage.setItem('coin_v', mv[1]); } catch (e) {}   // 어느 영상에서 왔는지
+  var $ = function(i){ return document.getElementById(i); };
+  // VIP 무료 폼과 같은 방식 · 같은 곳(이사님) · 구분값 'free' · 채널 = cn/cg
+  function wire(sfx, kind){
+    var g = function(i){ return $(i + sfx); };
+    g('more').onclick = function(){ var a = g('agree'), o = a.classList.toggle('open'); this.textContent = o ? '접기 ▴' : '더보기 ▾'; };
+    g('go').onclick = function(){
+      var ph = g('ph').value.replace(/\D/g, ''), msg = g('msg');
+      if (!/^01[016789]\d{7,8}$/.test(ph)) { msg.textContent = '휴대폰 번호를 다시 확인해 주세요.'; return; }
+      if (Date.now() - t0 < 3000) return;
+      var test = /[?&]test=1/.test(location.search), day = new Date().toISOString().slice(0, 10), k = kind + '_n_' + day, n = +(localStorage.getItem(k) || 0);
+      if (n >= 3 && !test) { msg.textContent = '오늘은 이미 신청하셨어요. 곧 연락드려요.'; return; }
+      if (!FORM) { msg.textContent = '(시안) 신청 연결 전입니다.'; return; }
+      var fr = '', vv = ''; try { fr = sessionStorage.getItem('coin_from') || ''; vv = sessionStorage.getItem('coin_v') || ''; } catch (e) {}
+      var v = { ch: CH, kind: kind, phone: ph, stock: '', agree: new Date().toISOString(), test: test ? '1' : '', from: fr, v: vv, nonce: Math.random().toString(36).slice(2, 10) };
+      if (kind === 'free' && !F.kind) v.ch = CH + '_free';
+      var body = new URLSearchParams(); Object.keys(F).forEach(function(x){ body.append(F[x], String(v[x] || '')); });
+      g('go').disabled = true; msg.textContent = '보내는 중…';
+      fetch(FORM, { method: 'POST', mode: 'no-cors', body: body }).then(function(){
+        localStorage.setItem(k, String(n + 1)); g('box').style.display = 'none'; g('done').style.display = 'block';
+      }).catch(function(){ g('go').disabled = false; msg.textContent = '잠시 뒤 다시 눌러 주세요.'; });
+    };
+  }
+  wire('2', 'free');
+})();
+</script>
+<script src="diag.js?v=12301044"></script>
+<script>
+(function(){
+  var $ = function(i){ return document.getElementById(i); }, PAGES = ['free', 'diag', 'cal', 'proof'], DATA = null, WAIT = [], ST = { view: 'week', tab: '전체', wk: 0, mo: -1, sel: '' };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fp(x){ x = +x; return x >= 100 ? Math.round(x).toLocaleString('ko-KR') : x >= 1 ? x.toLocaleString('ko-KR', { maximumFractionDigits: 2 }) : x.toPrecision(4).replace(/0+$/, ''); }
+  function won(x){ var e = Math.floor(x / 1e8), m = Math.round((x % 1e8) / 1e4); return (e ? e + '억 ' : '') + (m ? m.toLocaleString('ko-KR') + '만' : '') + ' 원'; }
+  function withData(f){ if (DATA) f(); else WAIT.push(f); }
+  fetch('data.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' }).then(function(r){ return r.json(); })
+    .then(function(d){ DATA = d; drawMk(); drawProof(); WAIT.splice(0).forEach(function(f){ f(); }); })
+    .catch(function(){ $('cal-mount').innerHTML = $('proof-mount').innerHTML = '<div class="empty">잠시 뒤 다시 봐 주세요.</div>'; });
+  function show(p, push){
+    if (PAGES.indexOf(p) < 0) p = 'free';
+    PAGES.forEach(function(x){ $('pg-' + x).hidden = x !== p; });
+    Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function(a){ a.classList.toggle('on', a.getAttribute('data-p') === p); });
+    if (push) { try { history.pushState({ p: p }, '', p === 'free' ? location.pathname + location.search : '#' + p); } catch (e) {} }
+    if (p === 'diag' && window.COIN_DIAG) window.COIN_DIAG.attach();
+    if (p === 'cal') withData(drawCal);
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  window.COIN_GO = function(p){ show(p, true); if (p === 'free') setTimeout(function(){ try { $('ph2').focus(); } catch (e) {} }, 50); };
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function(a){ a.addEventListener('click', function(e){ e.preventDefault(); show(a.getAttribute('data-p'), true); }); });
+  window.addEventListener('popstate', function(ev){ show((ev.state && ev.state.p) || (location.hash || '').slice(1) || 'free', false); });
+  // ── 첫 화면 위: 김치프리미엄 · 공포탐욕(받은 것만 · 없으면 칸 통째로 없음) ──
+  function drawMk(){
+    var M = DATA.mk || {}, h = [];
+    if (M.kp) {
+      var k = M.kp, c = k.pct >= 0 ? '#ff6b6b' : '#60a5fa';
+      h.push('<div class="w"><span class="l">김치프리미엄 (비트코인)</span><span class="v" style="color:' + c + '">' + (k.pct >= 0 ? '+' : '') + k.pct.toFixed(2) + '%</span>' +
+        '<span class="s">국내 ' + won(k.kr) + ' · 해외 $' + Math.round(k.us).toLocaleString('en-US') + ' × 환율 ' + k.fx.toLocaleString('ko-KR') + '원</span><span class="s">' + esc(k.at) + ' 기준</span></div>');
+    }
+    if (M.fng) {
+      var f = M.fng, col = f.v < 25 ? '#3b82f6' : f.v < 45 ? '#60a5fa' : f.v <= 55 ? '#d4d4d4' : f.v < 75 ? '#f59e0b' : '#ef4444';
+      h.push('<div class="w"><span class="l">공포·탐욕 지수</span><span class="v"><span style="color:' + col + '">' + f.v + '</span> <span style="font-size:18px;color:' + col + '">' + esc(f.c) + '</span></span>' +
+        '<div class="gauge"><i style="left:' + f.v + '%"></i></div><span class="s">0 = 극단적 공포 · 100 = 극단적 탐욕' + (f.prev != null ? ' · 전날 ' + f.prev : '') + ' · ' + esc(f.at) + ' 기준</span></div>');
+    }
+    $('mk').innerHTML = h.join('');
+  }
+  // ── 코인 일정 ──
+  var TAGC = { '신규 거래지원': 'var(--acc)', '미국 금리·물가': '#8fb4ff', '토큰 언락': '#f0a3c4' };
+  function add(k, n){ var d = new Date(k + 'T00:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function lab(k){ var d = new Date(k + 'T00:00:00'); return (d.getMonth() + 1) + '/' + d.getDate() + '(' + '일월화수목금토'[d.getDay()] + ')'; }
+  function pass(it){ return ST.tab === '전체' || (ST.tab === '🔥 핵심' ? it.hot : it.tab === ST.tab); }
+  function tagOf(it){ return '<span class="tg" style="color:' + (TAGC[it.tab] || 'var(--sub)') + '">' + (it.hot ? '🔥 ' : '') + esc(it.tab) + '</span>'; }
+  function drawCal(){
+    var C = DATA.cal || { months: [], days: {}, today: '', tabs: [] }, days = C.days || {}, today = C.today || '', h = [], tabs = C.tabs || [];
+    $('cal-src').textContent = '일정은 ' + ((DATA.at || '').slice(5).replace('-', '/')) + ' 기준 · ' + [tabs.indexOf('신규 거래지원') >= 0 ? '신규 거래지원 = 국내 거래소 공지 날짜' : '', tabs.indexOf('미국 금리·물가') >= 0 ? '미국 일정 = 발표 일정표(한국시각)' : '', tabs.indexOf('토큰 언락') >= 0 ? '토큰 언락 = 공개된 토큰 배분 일정' : ''].filter(Boolean).join(' · ') + ' · 일정은 바뀔 수 있습니다.';
+    var ms = C.months || [];
+    if (ST.mo < 0) { ST.mo = 0; ms.forEach(function(m, i){ if (today && m.key === today.slice(0, 7)) ST.mo = i; }); }
+    var mon = '', title = '';
+    if (ST.view === 'week') { mon = add(today, -((new Date(today + 'T00:00:00').getDay() + 6) % 7) + ST.wk * 7); title = ST.wk === 0 ? '이번 주' : ST.wk === 1 ? '다음 주' : ST.wk === -1 ? '지난주' : lab(mon) + ' 주'; }
+    else { ST.mo = Math.max(0, Math.min(ms.length - 1, ST.mo)); title = (ms[ST.mo] || {}).title || ''; }
+    h.push('<div class="cal-bar"><div style="display:flex;gap:6px">' + [['week', '주간'], ['month', '월간']].map(function(v){ return '<button type="button" class="cbtn' + (ST.view === v[0] ? ' on' : '') + '" data-view="' + v[0] + '">' + v[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="nav"><button type="button" data-mv="-1">‹</button><strong>' + esc(title) + '</strong><button type="button" data-mv="1">›</button></div></div>');
+    h.push('<div class="cal-tabs">' + ['전체', '🔥 핵심'].concat(tabs).map(function(l){ return '<button type="button" class="cbtn' + (ST.tab === l ? ' on' : '') + '" data-tab="' + l + '">' + l + '</button>'; }).join('') + '</div>');
+    if (ST.view === 'week') {
+      h.push('<div class="cal-week">' + [0, 1, 2, 3, 4, 5, 6].map(function(i){
+        var k = add(mon, i), v = days[k] || { items: [] }, its = (v.items || []).filter(pass);
+        return '<div class="cal-day' + (k === today ? ' today' : '') + '" data-k="' + k + '"><strong style="font-size:16px">' + lab(k) + (k === today ? ' · 오늘' : '') + '</strong>' +
+          its.slice(0, 4).map(function(it){ return '<div class="cal-it">' + tagOf(it) + '<span class="tx">' + esc(it.text) + '</span></div>'; }).join('') +
+          (its.length > 4 ? '<span style="font-size:13px;color:var(--acc)">+ ' + (its.length - 4) + '개 더 · 눌러서 보기</span>' : '') +
+          (its.length ? '' : '<span style="font-size:13px;color:var(--sub)">해당 일정 없음</span>') + '</div>';
+      }).join('') + '</div>');
+    } else {
+      var M = ms[ST.mo] || { weeks: [] };
+      h.push('<div class="cal-month">' + '월화수목금토일'.split('').map(function(t, i){ return '<span class="hd" style="color:' + (i === 5 ? '#8fb4ff' : i === 6 ? '#ff5a5f' : 'var(--sub)') + '">' + t + '</span>'; }).join('') +
+        [].concat.apply([], M.weeks || []).map(function(k, i){
+          if (!k) return '<div style="min-height:58px"></div>';
+          var v = days[k] || { items: [] }, its = (v.items || []).filter(pass), wd = i % 7, dots = [], seen = {};
+          its.forEach(function(x){ var c = TAGC[x.tab]; if (c && !seen[c]) { seen[c] = 1; dots.push(c); } });
+          var top = its.slice().sort(function(a, b){ return (b.hot ? 1 : 0) - (a.hot ? 1 : 0); })[0];
+          var sh = top ? top.text.replace(/^[^가-힣A-Za-z0-9]+/, '').slice(0, 12) : '';
+          return '<div class="cal-cell' + (k === today ? ' today' : '') + (ST.sel === k ? ' sel' : '') + '" data-k="' + k + '">' +
+            '<span style="font-size:13px;font-weight:700;color:' + (wd === 5 ? '#8fb4ff' : wd === 6 ? '#ff5a5f' : 'var(--txt)') + '">' + Number(k.slice(8)) + '</span>' +
+            (its.some(function(x){ return x.hot; }) ? '<span style="font-size:11px">🔥</span>' : '') +
+            '<span style="display:flex;gap:2px;flex-wrap:wrap;justify-content:center">' + dots.map(function(c){ return '<span class="dot" style="background:' + c + '"></span>'; }).join('') + '</span>' +
+            (sh ? '<span class="sh">' + esc(sh) + '</span>' : '') + '</div>';
+        }).join('') + '</div>');
+      h.push('<div class="cal-legend">' + tabs.map(function(k){ return '<span style="display:inline-flex;align-items:center;gap:4px"><span class="dot" style="width:8px;height:8px;background:' + TAGC[k] + '"></span>' + k + '</span>'; }).join('') + '</div>');
+    }
+    var sk = ST.sel || today, sv = days[sk], its2 = ((sv && sv.items) || []).filter(pass);
+    h.push('<div class="cal-detail" id="cal-detail"><strong style="font-size:18px">📅 ' + lab(sk) + ' 일정</strong>' +
+      its2.map(function(it){
+        return '<div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:8px">' + tagOf(it) +
+          '<strong style="font-size:15px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere">' + esc(it.text) + '</strong>' +
+          (it.lines || []).map(function(l){ return '<span style="font-size:13px;line-height:1.5;color:var(--sub)">· ' + esc(l) + '</span>'; }).join('') + '</div>';
+      }).join('') + (its2.length ? '' : '<span style="font-size:14px;color:var(--sub)">해당 일정 없음</span>') + '</div>');
+    var m = $('cal-mount'); m.innerHTML = h.join('');
+    Array.prototype.forEach.call(m.querySelectorAll('[data-view]'), function(b){ b.onclick = function(){ ST.view = b.getAttribute('data-view'); drawCal(); }; });
+    Array.prototype.forEach.call(m.querySelectorAll('[data-tab]'), function(b){ b.onclick = function(){ ST.tab = b.getAttribute('data-tab'); drawCal(); }; });
+    Array.prototype.forEach.call(m.querySelectorAll('[data-mv]'), function(b){ b.onclick = function(){ var d = +b.getAttribute('data-mv'); if (ST.view === 'week') ST.wk += d; else ST.mo += d; drawCal(); }; });
+    Array.prototype.forEach.call(m.querySelectorAll('[data-k]'), function(b){ b.onclick = function(){ ST.sel = b.getAttribute('data-k'); drawCal(); setTimeout(function(){ var e = $('cal-detail'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }; });
+  }
+  // ── 수익 인증(목표 닿은 것만) ──
+  function drawProof(){
+    var P = DATA.proof || [], n = 0, best = -1, bestName = '', h = [];
+    P.forEach(function(d){ d.rows.forEach(function(r){ n++; if (r.pct > best) { best = r.pct; bestName = r.n; } }); });
+    var ten = 0; P.forEach(function(d){ d.rows.forEach(function(r){ if (r.pct >= 10) ten++; }); });
+    if (n) h.push('<div class="stats"><div class="card"><span>최근 7일 수익 인증</span><strong>' + n + '건</strong></div>' +
+      '<div class="card"><span>최고 수익</span><strong>+' + best.toFixed(1) + '%</strong><span>' + esc(bestName) + '</span></div>' +
+      '<div class="card"><span>+10% 이상</span><strong>' + ten + '건</strong></div></div>');
+    else h.push('<div class="empty">수익 인증 자료 준비 중이에요.</div>');
+    P.forEach(function(d){
+      h.push('<div class="pday"><div class="h"><strong>' + esc(d.d) + '</strong><span>' + d.rows.length + '개 코인 목표 도달</span></div>' +
+        d.rows.map(function(r){
+          var s = r.side === 'S';
+          return '<div class="r"><b>' + esc(r.n) + '</b><i>' + esc(r.t) + ' · ' + (s ? '하락 예상 ' + fp(r.e) + '원 → 최저 ' : fp(r.e) + '원 → 최고 ') + fp(r.px) + '원</i><em>+' + r.pct.toFixed(1) + '%' +
+            (s ? '<span style="display:block;font-size:11px;color:#ff9b9b">하락 적중</span>' : '') + '</em></div>';
+        }).join('') + '</div>');
+    });
+    $('proof-mount').innerHTML = h.join('');
+  }
+  var h0 = (location.hash || '').slice(1);
+  try { history.replaceState({ p: PAGES.indexOf(h0) >= 0 ? h0 : 'free' }, '', location.href); } catch (e) {}
+  show(h0, false);
+})();
+</script>
+</body>
+</html>
